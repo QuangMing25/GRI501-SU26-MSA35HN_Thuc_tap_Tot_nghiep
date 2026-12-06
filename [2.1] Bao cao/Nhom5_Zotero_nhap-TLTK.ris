@@ -1,0 +1,286 @@
+TY  - JOUR
+AU  - Peffers, K.
+AU  - Tuunanen, T.
+AU  - Rothenberger, M. A.
+AU  - Chatterjee, S.
+TI  - A design science research methodology for information systems research
+JO  - Journal of Management Information Systems
+VL  - 24
+IS  - 3
+SP  - 45
+EP  - 77
+PY  - 2007
+DA  - 2007/12
+DO  - 10.2753/MIS0742-1222240302
+KW  - GRI501-N5
+KW  - Phuong-phap-DSR
+ER  -
+
+TY  - JOUR
+AU  - Stol, K.-J.
+AU  - Fitzgerald, B.
+TI  - The ABC of software engineering research
+JO  - ACM Transactions on Software Engineering and Methodology
+VL  - 27
+IS  - 3
+SP  - 11
+PY  - 2018
+DA  - 2018/09
+DO  - 10.1145/3241743
+KW  - GRI501-N5
+KW  - Phuong-phap-DSR
+ER  -
+
+TY  - JOUR
+AU  - Lee, D.
+AU  - Lee, J.
+AU  - Park, E.
+TI  - Automated vehicle damage classification using the three-quarter view car damage dataset and deep learning approaches
+JO  - Heliyon
+VL  - 10
+IS  - 14
+SP  - e34016
+PY  - 2024
+DA  - 2024/07
+DO  - 10.1016/j.heliyon.2024.e34016
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - JOUR
+AU  - Shao, Y.
+AU  - Mao, L.
+AU  - Zhou, G.
+TI  - Auditable and abstention-aware vehicle-level evaluation of vision-language model configurations for vehicle-damage assessment in intelligent transportation maintenance
+JO  - Sustainability
+VL  - 18
+IS  - 18
+SP  - 9656
+PY  - 2026
+DA  - 2026/09
+DO  - 10.3390/su18189656
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - JOUR
+AU  - Huang, L.
+AU  - Lai, X.
+AU  - Lin, P.
+AU  - Li, W.
+TI  - Lightweight vehicle damage detection using GSConv-based Slim-Neck and bi-level routing attention
+JO  - World Electric Vehicle Journal
+VL  - 17
+IS  - 6
+SP  - 290
+PY  - 2026
+DA  - 2026/06
+DO  - 10.3390/wevj17060290
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - JOUR
+AU  - Wang, X.
+AU  - Li, W.
+AU  - Wu, Z.
+TI  - CarDD: A new dataset for vision-based car damage detection
+JO  - IEEE Transactions on Intelligent Transportation Systems
+VL  - 24
+IS  - 7
+SP  - 7202
+EP  - 7214
+PY  - 2023
+DA  - 2023/07
+DO  - 10.1109/TITS.2023.3258480
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - JOUR
+AU  - Li, W.
+AU  - Xie, H.
+AU  - Lin, P.
+AU  - Huang, L.
+TI  - HL-YOLO: Improving vehicle damage detection with heterogeneous convolutions and large-kernel attention
+JO  - World Electric Vehicle Journal
+VL  - 16
+IS  - 12
+SP  - 640
+PY  - 2025
+DA  - 2025/12
+DO  - 10.3390/wevj16120640
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - JOUR
+AU  - Ramazhan, M. R. S.
+AU  - Bustamam, A.
+AU  - Buyung, R. A.
+TI  - Smart car damage assessment using enhanced YOLO algorithm and image processing techniques
+JO  - Information
+VL  - 16
+IS  - 3
+SP  - 211
+PY  - 2025
+DA  - 2025/03
+DO  - 10.3390/info16030211
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - CPAPER
+AU  - Parslov, J.
+AU  - Riise, E.
+AU  - Papadopoulos, D. P.
+TI  - CrashCar101: Procedural generation for damage assessment
+T2  - Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+SP  - 4624
+EP  - 4631
+PY  - 2024
+KW  - GRI501-N5
+KW  - Nhanh-A-CV
+ER  -
+
+TY  - CPAPER
+AU  - Baek, Y.
+AU  - Lee, B.
+AU  - Han, D.
+AU  - Yun, S.
+AU  - Lee, H.
+TI  - Character region awareness for text detection
+T2  - Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+SP  - 9365
+EP  - 9374
+PY  - 2019
+KW  - GRI501-N5
+KW  - Nhanh-B-OCR
+ER  -
+
+TY  - CPAPER
+AU  - Huang, Y.
+AU  - Lv, T.
+AU  - Cui, L.
+AU  - Lu, Y.
+AU  - Wei, F.
+TI  - LayoutLMv3: Pre-training for document AI with unified text and image masking
+T2  - Proceedings of ACM Multimedia (ACM MM)
+PY  - 2022
+UR  - https://arxiv.org/abs/2204.08387
+KW  - GRI501-N5
+KW  - Nhanh-B-OCR
+ER  -
+
+TY  - CPAPER
+AU  - Vu, X.-S.
+AU  - Bui, Q.-A.
+AU  - Nguyen, N.-V.
+AU  - Nguyen, T. T. H.
+AU  - Vu, T.
+TI  - MC-OCR challenge: Mobile-captured image document recognition for Vietnamese receipts
+T2  - Proceedings of the 2021 RIVF International Conference on Computing and Communication Technologies (RIVF)
+SP  - 1
+EP  - 6
+PY  - 2021
+DO  - 10.1109/RIVF51545.2021.9642077
+KW  - GRI501-N5
+KW  - Nhanh-B-OCR
+ER  -
+
+TY  - BOOK
+AU  - Ohlsson, E.
+AU  - Johansson, B.
+TI  - Non-Life Insurance Pricing with Generalized Linear Models
+T3  - EAA Series
+PB  - Springer
+CY  - Berlin, Heidelberg, Germany
+PY  - 2010
+DO  - 10.1007/978-3-642-10791-7
+KW  - GRI501-N5
+KW  - Nhanh-C-Risk
+ER  -
+
+TY  - BOOK
+AU  - Wüthrich, M. V.
+AU  - Merz, M.
+TI  - Statistical Foundations of Actuarial Learning and its Applications
+T3  - Springer Actuarial
+PB  - Springer
+CY  - Cham, Switzerland
+PY  - 2023
+DO  - 10.1007/978-3-031-12409-9
+KW  - GRI501-N5
+KW  - Nhanh-C-Risk
+ER  -
+
+TY  - CPAPER
+AU  - Lundberg, S. M.
+AU  - Lee, S.-I.
+TI  - A unified approach to interpreting model predictions
+T2  - Advances in Neural Information Processing Systems 30 (NIPS 2017)
+SP  - 4765
+EP  - 4774
+PY  - 2017
+KW  - GRI501-N5
+KW  - Nhanh-C-Risk
+ER  -
+
+TY  - CPAPER
+AU  - Felfernig, A.
+AU  - Burke, R.
+TI  - Constraint-based recommender systems: Technologies and research issues
+T2  - Proceedings of the 10th International Conference on Electronic Commerce (ICEC '08)
+SP  - 1
+EP  - 10
+PY  - 2008
+DO  - 10.1145/1409540.1409544
+KW  - GRI501-N5
+KW  - Nhanh-D-Rules
+ER  -
+
+TY  - JOUR
+AU  - Forgy, C. L.
+TI  - Rete: A fast algorithm for the many pattern/many object pattern match problem
+JO  - Artificial Intelligence
+VL  - 19
+SP  - 17
+EP  - 37
+PY  - 1982
+DO  - 10.1016/0004-3702(82)90020-0
+KW  - GRI501-N5
+KW  - Nhanh-D-Rules
+ER  -
+
+TY  - CHAP
+AU  - Brooke, J.
+TI  - SUS: A "quick and dirty" usability scale
+T2  - Usability Evaluation in Industry
+A2  - Jordan, P. W.
+A2  - Thomas, B.
+A2  - Weerdmeester, B. A.
+A2  - McClelland, I. L.
+PB  - Taylor & Francis
+CY  - London, U.K.
+SP  - 189
+EP  - 194
+PY  - 1996
+KW  - GRI501-N5
+KW  - Danh-gia-SUS-kappa
+KW  - can-doi-chieu-so-trang
+ER  -
+
+TY  - JOUR
+AU  - Cohen, J.
+TI  - A coefficient of agreement for nominal scales
+JO  - Educational and Psychological Measurement
+VL  - 20
+IS  - 1
+SP  - 37
+EP  - 46
+PY  - 1960
+DA  - 1960/04
+DO  - 10.1177/001316446002000104
+KW  - GRI501-N5
+KW  - Danh-gia-SUS-kappa
+ER  -

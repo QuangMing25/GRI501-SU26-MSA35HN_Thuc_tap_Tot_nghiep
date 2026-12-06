@@ -1,53 +1,88 @@
 # Hướng dẫn làm đề tài nhóm 5 – Phương án CÓ đề xuất gói
 
-**AI-Driven Motor Insurance Underwriting, Claim Verification and Fraud Detection on an E-Wallet Platform**
-
+- **Tên đăng ký (tiếng Anh):** AI-Driven Motor Insurance Underwriting, Claim Verification and Fraud Detection on an E-Wallet Platform
+- **Tên trên bìa báo cáo (tiếng Việt):** Ứng dụng AI để xác minh hồ sơ bồi thường và phát hiện gian lận bảo hiểm vật chất ô tô trên ví điện tử. Tên này **thiếu phần cấp đơn**, xem lỗi số 1 ở mục "Lỗi cần sửa trong báo cáo".
 - **Môn:** GRI501 – Thực tập tốt nghiệp (MSA35HN). Giảng viên: Mr. Le Minh Duc.
 - **Nhóm 5 và phân công nhánh:**
-  - A: Pham Duc Binh
-  - B: An Ngoc Quang
-  - C: Nguyen Minh Chau
-  - D: Ta Quang Minh (trưởng nhóm)
-- **Phạm vi:** bảo hiểm vật chất ô tô bán qua app ví điện tử, bao phủ **cả khâu cấp đơn** (đánh giá rủi ro, đề xuất gói) **và khâu bồi thường**.
-- **Trạng thái:** **PHƯƠNG ÁN NHÓM ĐÃ CHỌN** (03/11/2026), tổ chức nhánh theo **Cách 1** (4 nhánh theo công nghệ, mỗi nhánh phục vụ cả hai khâu).
-- **Sơ đồ nghiệp vụ chuẩn:**
-  - `Flow dich vu.jpg` (cập nhật 18/11/2026). Mọi mô tả luồng nghiệp vụ trong file này đã được sửa theo sơ đồ đó.
-  - `Nhom5_Luong-nghiep-vu_Underwriting.png` là bản vẽ lại sơ đồ này ở độ phân giải cao, dùng làm **Fig. 1** trong báo cáo.
-- **Phương án còn lại** (không làm đề xuất gói, đã loại): `Nhom5_Huong-dan-de-tai.md`.
+  - A: Phạm Đức Bình
+  - B: An Ngọc Quang
+  - C: Nguyễn Minh Châu
+  - D: Tạ Quang Minh (trưởng nhóm)
+- **Phạm vi:** bảo hiểm vật chất ô tô con cá nhân bán qua ứng dụng ví điện tử, gồm **luồng mua (cấp đơn, đề xuất gói)** và **luồng bồi thường**.
+- **Trạng thái:** phương án nhóm đã chọn (03/11/2026). Đang ở **Sprint 2 (03/12–08/12/2026)**, hạn nộp **08/12/2026**.
+
+**Nguồn chuẩn.** File này tóm tắt và hướng dẫn. Khi có chỗ khác nhau, ưu tiên theo thứ tự sau:
+
+1. `Flow dich vu.jpg`: luồng nghiệp vụ, là **Hình 1** của báo cáo.
+2. `[2.1] Bao cao/GRI501-FA26-MSA35HN_Nhom 5.docx`: báo cáo nhóm (mục tiêu, câu hỏi nghiên cứu, phạm vi, kế hoạch 2 sprint, sản phẩm, đánh giá).
+3. Kiến trúc (**Hình 2**):
+   - `[2.1] Bao cao/Nhom5_Muc_3.2_Kien-truc-tong-the.docx`: bản mục 3.2 mới hơn bản trong báo cáo chính.
+   - `Nhom5_Hinh2_Kien-truc-tong-the.png` và `.drawio`: hình kiến trúc.
+
+**File cũ không còn trong thư mục:**
+- `Nhom5_Luong-nghiep-vu_Underwriting.png`: bản vẽ lại Hình 1 ở 3600×2340, còn trên GitHub, commit `9838648`.
+- `Phan-cong-tim-hieu-bai-bao_Nhom5.docx`: còn trên GitHub.
+- Hai file tóm tắt Session 4.
+- File của phương án đã loại.
 
 ---
 
-## Thay đổi theo sơ đồ nghiệp vụ mới (18/11/2026)
+## Lịch sử cập nhật
 
-| # | Nội dung | Bản trước | Theo `Flow dich vu.jpg` | Mục bị ảnh hưởng |
-|---|---|---|---|---|
-| 1 | Đồng ý xử lý dữ liệu | Chỉ nhắc "nếu khách đồng ý" ở nhánh C | **Bước đầu tiên** của luồng mua: khách nhập nhu cầu, thông tin xe và đồng ý xử lý dữ liệu theo quy định | 1.3, 3.1, Phần II |
-| 2 | Thứ tự luồng mua | Câu hỏi nhu cầu nằm sau bước chụp ảnh | Nhu cầu → giấy đăng ký → B → chụp ảnh → A → C → D | 3.1, Phần II |
-| 3 | Kết quả OCR lúc mua | Tự điền | Tự điền và đối chiếu, kiểm tra điều kiện cơ bản, rồi **khách xác nhận** | B, 6 |
-| 4 | Nhánh C lúc mua | Luôn chấm điểm | Chỉ chấm **nếu đủ dữ liệu** | C, 6 |
-| 5 | Nhánh D lúc mua | Nhận bảo hiểm và đề xuất gói | Kiểm tra điều kiện nhận, đề xuất **quyền lợi/gói**, đề xuất **mức khấu trừ**, **tính phí theo biểu phí có sẵn** | D |
-| 6 | Kết quả luồng mua | Nhận / chuyển thẩm định viên / đề xuất không nhận | **Đủ điều kiện:** khách xem và xác nhận điều khoản, loại trừ, mức khấu trừ → thanh toán → cấp hợp đồng. **Cần thẩm định:** chuyển người thẩm định. **Đề xuất không nhận:** trình **người có thẩm quyền** phê duyệt | D, Phần II |
-| 7 | Dữ liệu lưu cùng hợp đồng | Ảnh mốc, gói đã mua | Ảnh mốc, **thời điểm chụp**, hồ sơ, điều khoản, loại trừ, mức khấu trừ. Cầu nối hai luồng có thêm **lịch sử giao dịch** | 3.2, API contract |
-| 8 | Đầu luồng bồi thường | Khách báo tổn thất và tải ảnh | **Thông báo sự cố** (thời gian, địa điểm, mô tả), rồi **tải hồ sơ** (ảnh tổn thất, biên bản, báo giá sửa chữa) | 3.1 |
-| 9 | Kiểm tra hợp đồng | Không có bước riêng | **Bước mới** trước A và B: hiệu lực hợp đồng và phạm vi bảo hiểm (quyền lợi, loại trừ, mức khấu trừ) | 3.1, D |
-| 10 | Thứ tự A và B khi bồi thường | B rồi A | **A và B chạy song song** | 3.2 |
-| 11 | Cách tính số tiền | Chi phí hợp lý − khấu hao − mức khấu trừ, không vượt số tiền bảo hiểm | Số tiền **sơ bộ** từ 4 thành phần: **tổn thất hợp lệ, giới hạn trách nhiệm, mức khấu trừ, phần đã thanh toán (nếu có)** | D, 6 |
-| 12 | Vòng lặp | Không có | **Yêu cầu bổ sung hồ sơ / Kết quả giám định** quay về bước Kiểm tra hợp đồng và nhánh D | 3.1, 3.3, D |
-| 13 | Kết quả bồi thường | Tự động duyệt chi trả vào ví / chuyển giám định viên / đề xuất từ chối | **Hồ sơ rõ và dưới ngưỡng:** duyệt theo ủy quyền → thanh toán theo quy định. **Thiếu thông tin / rủi ro / cần hiện trường:** giám định viên bổ sung, khảo sát, xác minh. **Có căn cứ loại trừ:** trình người có thẩm quyền xét từ chối và thông báo lý do | D, Phần II, 6 |
+### 06/12/2026 – đối chiếu với báo cáo nhóm
+
+| # | Nội dung | Bản 18/11 | Theo báo cáo (06/12) |
+|---|---|---|---|
+| 1 | Kế hoạch | 12 tuần | **2 sprint**, 26/11–08/12/2026, Scrum rút gọn. Prototype đầy đủ hai luồng và Study 3 chuyển sang giai đoạn sau |
+| 2 | Ngôn ngữ báo cáo | Có các đoạn tiếng Anh để dán thẳng | **Tiếng Việt**; nhãn "Hình n." và "BẢNG I." |
+| 3 | Mục tiêu tổng quát | Phát triển và đánh giá prototype trong 12 tuần | **Đề xuất và thiết kế** giải pháp cho hai luồng; người có thẩm quyền quyết định cuối |
+| 4 | Mục tiêu cụ thể | O1–O3 theo tuần | (1) so sánh giải pháp, ít nhất 3 khoảng trống; (2) thiết kế hai luồng, kiến trúc, đặc tả dữ liệu; (3) kế hoạch đánh giá |
+| 5 | Câu hỏi nghiên cứu | Bản tiếng Anh | Bản tiếng Việt trong báo cáo (mục 1.2 bên dưới) |
+| 6 | Số bước | M1–M7, B1–B6; "lưu hợp đồng" và vòng bổ sung không đánh số | Thêm **M8 – Lưu cùng hợp đồng** và **B7 – Bổ sung hồ sơ / kết quả giám định** |
+| 7 | Vòng bổ sung (B7) | Quay về B3 và B6, chưa rõ đi đâu | **Đã chốt** (mục 3.2): hồ sơ, ảnh bổ sung → **B3** (chạy lại A, B, C); kết quả giám định → **thẳng B6** |
+| 8 | Kiến trúc | Sơ đồ chữ, hàng đợi cho tác vụ ảnh | **5 tầng**; Docker Compose trên một máy; gọi đồng bộ trong PoC; MLflow, Prometheus/Grafana, OAuth2/JWT; nhật ký quyết định chỉ ghi thêm |
+| 9 | Study 1 | 3–5 chuyên gia, tuần 1–2 | **2–3 chuyên gia**, Sprint 1 |
+| 10 | Study 2, Study 3 | Tuần 10, 11 | Study 2 tùy chọn trong Sprint 2; Study 3 chỉ **thiết kế** trong Sprint 2, thực hiện giai đoạn sau |
+| 11 | Sản phẩm | Prototype đầy đủ | **Bắt buộc:** đề cương, slide, bảng so sánh, biên bản Study 1, thiết kế, bộ luật D v0. **Tùy chọn:** PoC A/B/C, kịch bản Study 3 |
+| 12 | Hình | Fig. 1 là ảnh vẽ lại | **Hình 1** = `Flow dich vu.jpg`; **Hình 2** = kiến trúc |
+| 13 | Pháp lý | Chưa nêu văn bản cụ thể | Luật Kinh doanh bảo hiểm 08/2022/QH15; Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP (cần kiểm tra lại) |
+
+### 18/11/2026 – theo `Flow dich vu.jpg`
+
+- **Luồng mua:**
+  - Đưa bước đồng ý xử lý dữ liệu lên đầu.
+  - Khách xác nhận kết quả OCR.
+  - C chỉ chấm điểm khi đủ dữ liệu.
+  - D đề xuất cả mức khấu trừ và tính phí.
+  - Ba kết quả gắn với người thẩm định và người có thẩm quyền.
+- **Luồng bồi thường:**
+  - Thêm bước thông báo sự cố và bước kiểm tra hợp đồng.
+  - A và B chạy song song.
+  - Có vòng bổ sung hồ sơ.
+  - Số tiền sơ bộ tính theo 4 thành phần.
+  - Ba kết quả gắn với thẩm quyền phê duyệt.
 
 ---
 
-## So sánh nhanh hai phương án
+## Lỗi cần sửa trong báo cáo (phát hiện khi đối chiếu ngày 06/12)
 
-| | Không đề xuất gói | **Có đề xuất gói (file này)** |
-|---|---|---|
-| Khâu bao phủ | Bồi thường | **Cấp đơn + bồi thường** |
-| Câu hỏi hệ thống phải trả lời | 3 câu | **5 câu** (thêm "có nên nhận bảo hiểm không" và "gói nào phù hợp") |
-| Tổ chức nhánh | 4 nhánh theo khâu bồi thường | 4 nhánh **theo công nghệ**, mỗi nhánh phục vụ **cả hai khâu** |
-| Khối lượng mỗi người | Chuẩn | **Tăng khoảng 30–50%** |
-| Dữ liệu cho phần mới | — | Chỉ có bộ dữ liệu nước ngoài, phải bổ sung dữ liệu giả lập |
-| Điểm mạnh | Tập trung, khả thi | **Vòng khép kín**: ảnh tự giám định lúc mua thành mốc so sánh khi bồi thường; đề xuất gói đúng thì giảm tranh chấp khi bồi thường |
-| Rủi ro | Thấp | Cao hơn: phạm vi rộng, khó làm sâu trong 12 tuần |
+| # | Vị trí trong báo cáo | Vấn đề | Cách sửa |
+|---|---|---|---|
+| 1 | Bìa | Tên tiếng Việt chỉ nói "xác minh hồ sơ bồi thường và phát hiện gian lận", không có cấp đơn, đề xuất gói. Trong khi đó tên đăng ký, mục tiêu và phạm vi đều có cả hai luồng | Ví dụ: "Ứng dụng AI trong cấp đơn, xác minh hồ sơ bồi thường và phát hiện gian lận bảo hiểm vật chất ô tô trên ví điện tử" |
+| 2 | BẢNG V, dòng B6 | Cột "Thực hiện" ghi "Giải pháp OCR giấy tờ (B)" | Sửa thành "Giải pháp Đưa ra quyết định (D)" |
+| 3 | BẢNG V, dòng B3 | Ghi "Nền tảng App / OCR giấy tờ (B)" | Sửa thành "Nền tảng App / Đưa ra quyết định (D)", cho khớp BẢNG VII và mục 3.2 |
+| 4 | BẢNG IV, dòng M3 | "Khách xác nhận đã chụp giấy tờ xong" | Sơ đồ và mục 2.3 nói khách **xác nhận hoặc sửa kết quả OCR**. Sửa lại cho đúng |
+| 5 | BẢNG VII (báo cáo chính), BẢNG XVI | Ghi "13 bước", nhưng BẢNG IV và V có M1–M8 và B1–B7 | Ghi "13 bước xử lý (M1–M7, B1–B6), cùng bước lưu hợp đồng M8 và vòng bổ sung B7" |
+| 6 | BẢNG XII | Mốc tiến độ đặt tên M0–M5, **trùng ký hiệu** với bước M1–M8 của luồng mua | Đổi thành "Mốc 0–5" hoặc "MS0–MS5" |
+| 7 | Tham chiếu bảng | Bảng so sánh là **BẢNG III**, nhưng nhiều chỗ gọi "BẢNG V" (gợi ý 2.2, gợi ý 2.6, 6.1, BẢNG XVI). Mục 3.2 trong báo cáo chính gọi "BẢNG IX/X" cho bảng thực tế là VII/VIII. Chương 6 và BẢNG XVI gọi "BẢNG XVIII" cho bảng thực tế là **XVII**. Số bảng nhảy từ XIII sang XV, thiếu XIV | Đánh số lại liên tục, sửa mọi chỗ tham chiếu |
+| 8 | Mục 3.2 | Báo cáo chính vẫn là bản nháp, chỗ hình vẫn ghi "[Hình 2 … vẽ trong Sprint 2]" | Ghép nội dung từ `Nhom5_Muc_3.2_Kien-truc-tong-the.docx` và chèn Hình 2 |
+| 9 | Mục 3.1.3, "Điểm cần chốt" | Câu hỏi về vòng bổ sung đã được trả lời ở mục 3.2 mới | Ghi quy tắc đã chốt vào 3.1.3, xóa câu hỏi |
+| 10 | RQ3 (mục 1.2) | Có ý "(b)" nhưng thiếu "(a)"; RQ1 lặp lại câu "trả lời ở Chương 2" | Thêm "(a)" trước "tính phù hợp của gói đề xuất…"; bỏ câu lặp |
+| 11 | Mục tiêu tổng quát | Chưa có mốc thời gian, nên chưa đủ chữ T của SMART | Thêm "trong hai sprint (26/11–08/12/2026)" |
+| 12 | Chính tả | "Chẩm điềm rủi ro" (3.1.1, 3.1.3); "giây tờ" (BẢNG V) | "Chấm điểm rủi ro"; "giấy tờ" |
+| 13 | Chương 6 | Tiêu đề "6. Evaluation Plan" chưa dịch; "6.4" đang ở kiểu chữ thường | "6. Kế hoạch đánh giá"; đặt 6.4 ở kiểu Heading 2 |
+| 14 | Chữ mẫu của template | Còn "(should have some introductory paragraphs here)", các gạch đầu dòng tiếng Anh dưới mỗi mục, "Example (Zotero)", 3 tài liệu mẫu về y tế, mục "Note" | Xóa hết, theo tiêu chí hoàn thành ở mục 4.2 |
+| 15 | Hình 1 | Dùng ảnh 1280×720; Session 4 yêu cầu ảnh độ phân giải cao | Có thể thay bằng bản vẽ lại 3600×2340 trên GitHub, nhưng bản đó **chưa có nhãn M8, B7** |
 
 ---
 
@@ -62,86 +97,78 @@
 
 # Phần 0 – Tổ chức 4 nhánh và quy trình nghiệp vụ chuẩn
 
-## 0.1 Tổ chức 4 nhánh (Cách 1)
+## 0.1 Tổ chức 4 nhánh
 
-| Nhánh | Người phụ trách | Khâu cấp đơn (Underwriting) | Khâu bồi thường (Claim) |
+| Nhánh | Người phụ trách | Khâu cấp đơn | Khâu bồi thường |
 |---|---|---|---|
-| **A – Giám định xe / Đánh giá tổn thất** (Computer Vision) | Pham Duc Binh | Kiểm tra chất lượng ảnh; phát hiện hư hỏng, tổn thất có sẵn; ghi nhận ảnh mốc | So sánh ảnh tổn thất với ảnh mốc; đánh giá mức độ hư hỏng |
-| **B – Giấy tờ** (OCR / Document AI) | An Ngoc Quang | Đọc và đối chiếu thông tin xe từ giấy đăng ký; kiểm tra điều kiện cơ bản; cho khách xác nhận | Đọc, trích xuất và đối chiếu giấy tờ, báo giá sửa chữa |
-| **C – Chấm điểm rủi ro** (Machine Learning) | Nguyen Minh Chau | Điểm rủi ro của xe và khách (**nếu đủ dữ liệu**) | Điểm gian lận (bất thường, trùng lặp, không phù hợp…) |
-| **D – Quyết định** (Rules / luật + gợi ý) | Ta Quang Minh | Kiểm tra điều kiện nhận bảo hiểm; đề xuất quyền lợi/gói; đề xuất mức khấu trừ; tính phí theo biểu phí có sẵn | Đối chiếu quyền lợi/loại trừ; đề xuất số tiền bồi thường sơ bộ |
+| **A – Giám định xe / Đánh giá tổn thất** (Computer Vision) | Phạm Đức Bình | M5: kiểm tra chất lượng ảnh; phát hiện hư hỏng, tổn thất có sẵn; ghi nhận ảnh mốc | B4a: so sánh ảnh tổn thất với ảnh mốc; đánh giá mức độ hư hỏng |
+| **B – Giấy tờ** (OCR / Document AI) | An Ngọc Quang | M3: đọc và đối chiếu thông tin xe; kiểm tra điều kiện cơ bản; khách xác nhận | B4b: đọc, trích xuất, đối chiếu chứng từ và báo giá sửa chữa |
+| **C – Chấm điểm rủi ro** (Machine Learning) | Nguyễn Minh Châu | M6: điểm rủi ro của xe và khách (**nếu đủ dữ liệu**) | B5: điểm gian lận (bất thường, trùng lặp, không phù hợp…) |
+| **D – Quyết định** (luật + gợi ý) | Tạ Quang Minh | M7: điều kiện nhận bảo hiểm; đề xuất quyền lợi/gói và mức khấu trừ; tính phí theo biểu phí có sẵn | B3: luật kiểm tra hợp đồng; B6: đối chiếu quyền lợi/loại trừ, số tiền sơ bộ, phân luồng |
 
-**Các bước không gắn nhãn A–D trên sơ đồ** do **nền tảng** đảm nhận: backend, CSDL hợp đồng, luồng phê duyệt. Trưởng nhóm phụ trách phần này. Riêng các luật kiểm tra hợp đồng và ngưỡng ủy quyền nằm trong bộ luật của nhánh D. Đây là cách phân chia tôi đề xuất, vì sơ đồ không ghi rõ ai làm các bước này:
-- Nhập nhu cầu, đồng ý xử lý dữ liệu.
-- Thanh toán, cấp hợp đồng.
-- Lưu dữ liệu hợp đồng và ảnh mốc.
-- Thông báo sự cố, tải hồ sơ.
-- **Kiểm tra hợp đồng.**
-- Vòng **bổ sung hồ sơ / kết quả giám định**.
-- **Duyệt theo ủy quyền**, trình người có thẩm quyền.
+**Các bước nền tảng** do bộ điều phối luồng đảm nhận, trưởng nhóm phụ trách:
+- M1, M2, M4: nhập nhu cầu và đồng ý, tải giấy tờ, chụp ảnh.
+- M8: lưu hợp đồng.
+- B1, B2: thông báo sự cố, tải hồ sơ.
+- B7: vòng bổ sung hồ sơ.
+- Luồng phê duyệt theo thẩm quyền.
 
-Cách 2 (thêm nhánh E Underwriting, gộp C và D) không được chọn vì nhánh gộp quá nặng cho một người.
+Riêng luật kiểm tra hợp đồng (B3) và ngưỡng ủy quyền nằm trong dịch vụ D.
 
-## 0.2 Quy trình nghiệp vụ chuẩn (chép theo `Flow dich vu.jpg`)
+## 0.2 Quy trình nghiệp vụ chuẩn (theo `Flow dich vu.jpg`, đánh số theo báo cáo)
 
-Tiêu đề sơ đồ: **Sơ đồ quy trình mua và bồi thường bảo hiểm vật chất ô tô trên ví điện tử.**
+### Luồng mua bảo hiểm / cấp đơn (BẢNG IV trong báo cáo)
 
-### Luồng 1 – Mua bảo hiểm / Cấp đơn (Underwriting)
-
-| Bước | Tên bước | Nội dung | Nhánh |
+| Bước | Tên bước | Nội dung | Thực hiện |
 |---|---|---|---|
-| M1 | Nhập nhu cầu / thông tin xe | Khách nhập nhu cầu, thông tin xe và **đồng ý xử lý dữ liệu** (theo quy định) | Nền tảng |
+| M1 | Nhập nhu cầu / thông tin xe | Khách nhập nhu cầu, thông tin xe và **đồng ý xử lý dữ liệu** theo quy định | Nền tảng |
 | M2 | Tải giấy đăng ký xe | Khách tải ảnh giấy đăng ký xe | Nền tảng |
-| M3 | OCR giấy tờ | Đọc và đối chiếu thông tin xe, kiểm tra điều kiện cơ bản → **khách xác nhận** | **B** |
-| M4 | Chụp ảnh xe | 4–8 góc | Nền tảng (app hướng dẫn chụp) |
+| M3 | OCR giấy tờ | Đọc và đối chiếu thông tin xe, kiểm tra điều kiện cơ bản → **khách xác nhận hoặc sửa kết quả** | **B** |
+| M4 | Chụp ảnh xe | 4–8 góc; app hướng dẫn chụp đúng và đủ | Nền tảng |
 | M5 | Giám định xe | Kiểm tra chất lượng ảnh; phát hiện hư hỏng, tổn thất có sẵn; ghi nhận ảnh mốc | **A** |
-| M6 | Chấm điểm rủi ro | Tính điểm rủi ro của xe và khách (**nếu đủ dữ liệu**) | **C** |
-| M7 | Quyết định (Rules) | Kiểm tra điều kiện nhận bảo hiểm; đề xuất quyền lợi/gói; đề xuất mức khấu trừ; tính phí theo biểu phí có sẵn | **D** |
-| — | Lưu cùng hợp đồng | Ảnh mốc, thời điểm chụp, hồ sơ, điều khoản, loại trừ, mức khấu trừ (hai chiều với M7) | Nền tảng |
+| M6 | Chấm điểm rủi ro | Điểm rủi ro của xe và khách (**nếu đủ dữ liệu**, nếu không thì trả cờ "không đủ dữ liệu") | **C** |
+| M7 | Quyết định | Kiểm tra điều kiện nhận; đề xuất quyền lợi/gói và mức khấu trừ; tính phí theo biểu phí có sẵn | **D** |
+| M8 | Lưu cùng hợp đồng | Ảnh mốc, thời điểm chụp, hồ sơ, điều khoản, loại trừ, mức khấu trừ | Nền tảng |
 
 **Ba kết quả của M7:**
-
-| Kết quả | Xử lý |
-|---|---|
-| **Đủ điều kiện** | Khách xem và xác nhận điều khoản, loại trừ, mức khấu trừ → **thanh toán** → **cấp hợp đồng** |
-| **Cần thẩm định** | Chuyển hồ sơ cho **người thẩm định** xem xét |
-| **Đề xuất không nhận** | **Trình người có thẩm quyền** phê duyệt |
+- **Đủ điều kiện:** khách xem và xác nhận điều khoản, loại trừ, mức khấu trừ → thanh toán → cấp hợp đồng.
+- **Cần thẩm định:** chuyển hồ sơ cho **người thẩm định**.
+- **Đề xuất không nhận:** **trình người có thẩm quyền** phê duyệt. Hệ thống không tự động từ chối.
 
 ### Cầu nối hai luồng – Dữ liệu hợp đồng và ảnh mốc
 
-Sau khi cấp hợp đồng, hệ thống lưu: **thông tin hợp đồng, điều khoản/loại trừ, mức khấu trừ, ảnh xe mốc, lịch sử giao dịch**. Dữ liệu này đi vào luồng bồi thường ở hai chỗ:
-- Bước **B3 – Kiểm tra hợp đồng**.
-- Bước **B6 – Quyết định (D)**.
+Kho dữ liệu lưu: thông tin hợp đồng, điều khoản/loại trừ, mức khấu trừ, giới hạn trách nhiệm, ảnh mốc kèm thời điểm chụp, lịch sử giao dịch.
+- Ảnh mốc **chỉ ghi một lần, không sửa** sau khi cấp hợp đồng.
+- Dữ liệu này được dùng ở các bước **B3, B4a và B6**.
 
-### Luồng 2 – Bồi thường bảo hiểm (Claim)
+### Luồng bồi thường (BẢNG V trong báo cáo)
 
-| Bước | Tên bước | Nội dung | Nhánh |
+| Bước | Tên bước | Nội dung | Thực hiện |
 |---|---|---|---|
-| B1 | Thông báo sự cố | Nhập thời gian, địa điểm, mô tả sự cố | Nền tảng |
-| B2 | Tải hồ sơ bồi thường | Ảnh tổn thất; chứng từ liên quan (biên bản, báo giá sửa chữa…) | Nền tảng |
-| B3 | Kiểm tra hợp đồng | Hiệu lực hợp đồng; phạm vi bảo hiểm (quyền lợi, loại trừ, mức khấu trừ) | Nền tảng + luật của **D** |
-| B4a | Đánh giá tổn thất | So sánh ảnh tổn thất với ảnh mốc, đánh giá mức độ hư hỏng | **A** (song song với B4b) |
-| B4b | Giấy tờ (OCR) | Đọc, trích xuất và đối chiếu giấy tờ, báo giá sửa chữa | **B** (song song với B4a) |
-| B5 | Chấm điểm rủi ro | Tính **điểm gian lận** (bất thường, trùng lặp, không phù hợp…) | **C** |
-| B6 | Quyết định (Rules) | Đối chiếu quyền lợi/loại trừ; đề xuất **số tiền bồi thường sơ bộ** từ: tổn thất hợp lệ, giới hạn trách nhiệm, mức khấu trừ, phần đã thanh toán (nếu có) | **D** |
-| ↺ | Yêu cầu bổ sung hồ sơ / Kết quả giám định | Thêm hồ sơ, biên bản giám định, hình ảnh… → quay lại **B3** và **B6** | Nền tảng + giám định viên |
+| B1 | Thông báo sự cố | Thời gian, địa điểm, mô tả sự cố | Nền tảng |
+| B2 | Tải hồ sơ bồi thường | Ảnh tổn thất; chứng từ (biên bản, báo giá sửa chữa…) | Nền tảng |
+| B3 | Kiểm tra hợp đồng | Hiệu lực hợp đồng; phạm vi bảo hiểm (quyền lợi, loại trừ, mức khấu trừ) | Nền tảng + **D** |
+| B4a | Đánh giá tổn thất | So ảnh tổn thất với ảnh mốc cùng góc, đánh giá mức độ hư hỏng | **A** (song song B4b) |
+| B4b | Giấy tờ (OCR) | Đọc, trích xuất, đối chiếu chứng từ và báo giá sửa chữa | **B** (song song B4a) |
+| B5 | Chấm điểm rủi ro | Điểm gian lận kèm lý do | **C** |
+| B6 | Quyết định | Đối chiếu quyền lợi/loại trừ; số tiền bồi thường sơ bộ theo 4 thành phần; phân luồng theo ngưỡng ủy quyền | **D** |
+| B7 | Bổ sung hồ sơ / kết quả giám định | Hồ sơ, ảnh bổ sung → quay lại **B3** (chạy lại A, B, C); kết quả giám định → đi **thẳng vào B6** | Nền tảng + giám định viên |
 
 **Ba kết quả của B6:**
+- **Hồ sơ rõ và dưới ngưỡng:** **duyệt theo ủy quyền** → thanh toán theo quy định (chi trả qua ví, mô phỏng).
+- **Thiếu thông tin / rủi ro / cần hiện trường:** **giám định viên** bổ sung, khảo sát, xác minh → vòng B7.
+- **Có căn cứ loại trừ:** **trình người có thẩm quyền** xét từ chối và **thông báo lý do** cho khách.
 
-| Kết quả | Xử lý |
-|---|---|
-| **Hồ sơ rõ và dưới ngưỡng** | **Duyệt theo ủy quyền** → thanh toán bồi thường (theo quy định) |
-| **Thiếu thông tin / rủi ro / cần hiện trường** | **Giám định viên** bổ sung, khảo sát, xác minh. Kết quả đi vào vòng ↺ |
-| **Có căn cứ loại trừ** | **Trình người có thẩm quyền** xét từ chối và **thông báo lý do** cho khách |
+**Quy ước đếm bước:** "13 bước xử lý" gồm M1–M7 và B1–B6 (B4a, B4b tính là một bước). M8 là bước lưu, B7 là vòng lặp.
 
-### Thuật ngữ thống nhất trong báo cáo
+### Thuật ngữ thống nhất (theo mục 2.1 của báo cáo)
 
-| Tiếng Việt | Tiếng Anh dùng trong báo cáo | Nghĩa |
+| Tiếng Việt | Tiếng Anh | Nghĩa |
 |---|---|---|
 | Người thẩm định | Underwriter | Xét hồ sơ **cấp đơn** cần thẩm định |
-| Giám định viên | Claims adjuster / surveyor | Xét, khảo sát hồ sơ **bồi thường** |
-| Người có thẩm quyền | Authorized approver | Người phê duyệt quyết định từ chối (cả hai khâu) |
-| Duyệt theo ủy quyền | Approval within delegated authority | Duyệt trong hạn mức được phân cấp (có thể gồm duyệt tự động nếu doanh nghiệp ủy quyền cho hệ thống) |
+| Giám định viên | Claims adjuster | Xét, khảo sát hồ sơ **bồi thường** |
+| Người có thẩm quyền | Authorized approver | Phê duyệt quyết định từ chối ở cả hai khâu |
+| Duyệt theo ủy quyền | Approval within delegated authority | Duyệt trong hạn mức được phân cấp |
 | Giới hạn trách nhiệm | Limit of liability | Mức chi trả tối đa theo hợp đồng |
 | Ảnh mốc | Baseline photos | Ảnh tự giám định lúc mua, kèm thời điểm chụp |
 | Thông báo sự cố | First notice of loss (FNOL) | Bước mở hồ sơ bồi thường |
@@ -150,73 +177,108 @@ Sau khi cấp hợp đồng, hệ thống lưu: **thông tin hợp đồng, đi�
 
 # Phần I – Lộ trình làm đề tài
 
-## Tổng quan 7 bước
+## Lịch 2 sprint (mục 4 của báo cáo)
 
-| Bước | Việc cần làm | Gắn với buổi học | Đầu ra |
+| Sprint | Thời gian | Mục tiêu |
+|---|---|---|
+| Sprint 1 | Thứ Năm 26/11 – Thứ Tư 02/12/2026 | Nháp Chương 1–2; chốt các điểm mở của sơ đồ; Study 1 (phỏng vấn 2–3 chuyên gia) |
+| Sprint 2 | Thứ Năm 03/12 – Thứ Ba 08/12/2026 | Chương 3–6; chuẩn hóa tài liệu tham khảo; slide 10–12 trang; nộp bài |
+
+**Các mốc** (báo cáo đặt tên M0–M5, nên đổi để không trùng ký hiệu bước, xem lỗi số 6):
+
+| Mốc | Ngày | Tiêu chí đạt |
+|---|---|---|
+| Mốc 0 | 26/11 | Chốt khung đề mục, phân công, mục tiêu Sprint 1 |
+| Mốc 1 | 30/11 | Mỗi nhánh có ít nhất 6 bài đã tóm tắt trong Zotero Group; nháp 1.1–1.3 |
+| Mốc 2 | 02/12 | Nháp Chương 1–2; chốt điểm mở của sơ đồ; biên bản Study 1 |
+| Mốc 3 | 05/12 | Nháp Chương 3, Hình 2, bộ luật D v0 |
+| Mốc 4 | 07/12 | Bản đầy đủ và slide; đọc chéo xong |
+| Mốc 5 | 08/12 | Nộp bài (cần xác nhận là v1.0 hay v2.0) |
+
+**Tiêu chí hoàn thành mỗi mục:**
+- Viết bằng tiếng Việt, thành đoạn văn.
+- Mọi nhận định có trích dẫn IEEE chèn qua Zotero Group.
+- Không còn chữ nền vàng và khung gợi ý.
+- Đã được một thành viên khác đọc chéo.
+
+## Tình trạng báo cáo ngày 06/12
+
+| Mục | Phụ trách | Tình trạng | Việc còn lại |
 |---|---|---|---|
-| 1 | Chốt đăng ký đề tài | WS 2.2 | Registry đủ tên đề tài nhóm, đề tài cá nhân, Domains, link Google Doc |
-| 2 | Dựng lại dàn bài | WS 2.3 | Khung đề mục mới trong Google Doc |
-| 3 | Tổng quan tài liệu vòng 1 | WS 2.3 | Bản nháp 1.1, 1.2, 1.3 và các mục của Chương 2 |
-| 4 | Tổng quan tài liệu vòng 2 | WS 3.1–3.2 | Chốt câu hỏi nghiên cứu, viết mục 1.4 Methodology (khung ABC) |
-| 5 | Tổng quan tài liệu vòng 3 | WS 4.2 | Viết Chương 3–6, chuẩn hóa tài liệu tham khảo |
-| 6 | Hoàn thiện, nộp v1.0 và slide | Checklist Session 4 | Báo cáo nhóm và 10–12 slide |
-| 7 | Sửa thành v2.0 và thuyết trình | Session 5–6 | v2.0, bài thuyết trình |
-
-**Nên làm thêm trước Bước 1:** hỏi giảng viên xem phạm vi rộng như vậy có phù hợp với khung 12 tuần không.
+| 1.1 | Minh | Có đủ 4 đoạn | Điền 3 chỗ "[cần trích dẫn]" số liệu; xóa chữ mẫu và "Example (Zotero)" |
+| 1.2 | Minh | Có mục tiêu và RQ1–RQ3 | Sửa lỗi số 10, 11 |
+| 1.3, 1.4 | Minh | Có BẢNG I, BẢNG II | Xóa khung gợi ý |
+| 2.1 | Châu | Đoạn mở và dàn ý | Viết thành đoạn văn; kiểm tra Nghị định [5] |
+| 2.2 | Bình | Có bản nháp, trích dẫn [6]–[13] | Viết đoạn hạn chế và khoảng trống; thêm 2–3 bài so khớp ảnh mốc, phát hiện thay đổi; bổ sung thông tin cho [6], [9], [10] |
+| 2.3 | Quang | Có bản nháp, trích dẫn [22]–[26] | Xóa các dòng dàn ý và chỗ giữ chỗ; thêm dòng B vào BẢNG III |
+| 2.4 | Châu | Đoạn mở và dàn ý | Viết đoạn tổng quan cho 2.4.1 và 2.4.2; thêm dòng C vào BẢNG III |
+| 2.5 | Minh | Đoạn mở và dàn ý | Viết đoạn tổng quan cho 2.5.1 và 2.5.2; thêm dòng D vào BẢNG III |
+| 2.6 | Minh | BẢNG III mới có dòng nhánh A | Điền dòng B, C, D; chốt G1–G3, mỗi khoảng trống có ít nhất 2 nghiên cứu làm căn cứ |
+| 3.1 | Cả nhóm | Có BẢNG IV–VI | Sửa lỗi 2–4, 9, 12; điền vai trò B, C, D ở 3.1.1 và 3.1.3 |
+| 3.2 | Minh | Bản đầy đủ đang ở file riêng | Ghép vào báo cáo chính (lỗi số 8) |
+| 3.3 | Từng nhánh | Có BẢNG IX | Điền cột "Lý do lựa chọn" cho B, C, D |
+| 4, 5 | Minh, cả nhóm | Đủ | Sửa lỗi số 6, 7; điền "[số tài liệu tham khảo tối thiểu]" |
+| 6 | Bình | Có khung, BẢNG XVII | Sửa lỗi số 13; thêm cách giảm thiểu cho từng mục ở 6.4 |
+| Tài liệu tham khảo | Cả nhóm | 26 mục, chưa chèn qua Zotero | Nhập Zotero Group, chèn lại để đánh số theo thứ tự xuất hiện |
 
 ---
 
-## Bước 1: Chốt đăng ký
+## Bước 1: Đăng ký đề tài
 
 | Nhánh | Người phụ trách | Đề tài cá nhân (Individual topic) | Domains |
 |---|---|---|---|
-| **A** | Pham Duc Binh | Develop a computer-vision-based tool to automate remote vehicle inspection at policy purchase and damage assessment at claim for motor insurance on an e-wallet platform | Computer Vision – Motor Insurance |
-| **B** | An Ngoc Quang | Develop an OCR-based tool to automate vehicle document capture for underwriting and document verification for claims in motor insurance on an e-wallet platform | OCR / Document AI – Motor Insurance |
-| **C** | Nguyen Minh Chau | Develop a machine-learning-based risk scoring tool to support underwriting risk assessment and claim fraud detection for motor insurance on an e-wallet platform | Machine Learning – Insurance Risk & Fraud |
-| **D** | Ta Quang Minh | Develop a rule-based decision engine to automate insurance package recommendation and claim settlement decisions for motor insurance on an e-wallet platform | Rule-based Systems, Recommender Systems – Underwriting & Claims |
+| **A** | Phạm Đức Bình | Develop a computer-vision-based tool to automate remote vehicle inspection at policy purchase and damage assessment at claim for motor insurance on an e-wallet platform | Computer Vision – Motor Insurance |
+| **B** | An Ngọc Quang | Develop an OCR-based tool to automate vehicle document capture for underwriting and document verification for claims in motor insurance on an e-wallet platform | OCR / Document AI – Motor Insurance |
+| **C** | Nguyễn Minh Châu | Develop a machine-learning-based risk scoring tool to support underwriting risk assessment and claim fraud detection for motor insurance on an e-wallet platform | Machine Learning – Insurance Risk & Fraud |
+| **D** | Tạ Quang Minh | Develop a rule-based decision engine to automate insurance package recommendation and claim settlement decisions for motor insurance on an e-wallet platform | Rule-based Systems, Recommender Systems – Underwriting & Claims |
 
-- D là nhánh nặng nhất: ngoài các luật quyết định, còn gánh phần luật kiểm tra hợp đồng và ngưỡng ủy quyền. Các thành viên khác nên chia bớt phần viết chung của trưởng nhóm (xem Bước 5).
-- **Đề cương cá nhân** dùng cùng khung đề mục, chỉ đi sâu vào nhánh của mình, và viết lại 3 câu hỏi nghiên cứu cho riêng nhánh đó.
+Tên tiếng Việt trên bìa báo cáo nên phản ánh đủ hai luồng như tên đăng ký (lỗi số 1).
 
 ---
 
-## Bước 2: Khung đề mục mới cho Google Doc
-
-Dán khung này thay cho các đề mục hiện có, giữ nguyên trang bìa. Xóa các phần mẫu: "Example (Zotero)", 3 tài liệu tham khảo mẫu, mục "Note".
+## Bước 2: Khung đề mục (theo báo cáo hiện tại)
 
 ```text
-1. Introduction
-   1.1 Problem Description
-   1.2 Research Objectives and Research Questions
-   1.3 Scope of the Project
-   1.4 Research Methodology
-2. Background and Related Work
-   2.1 Motor Physical Damage Insurance, Underwriting and Claims on E-Wallet Platforms
-   2.2 Vehicle Image Analysis for Remote Inspection and Damage Assessment   (nhánh A)
-   2.3 Document OCR for Vehicle Data Capture and Claim Verification          (nhánh B)
-   2.4 Risk Scoring for Underwriting and Claim Fraud Detection               (nhánh C)
-   2.5 Rule-Based Decision Engines and Insurance Product Recommendation      (nhánh D)
-   2.6 Comparison of Existing Approaches and Research Gaps
-3. Proposed Solution
-   3.1 Solution Description
-       3.1.1 Purchase Flow (Underwriting)
-       3.1.2 Contract Data and Baseline Photos
-       3.1.3 Claim Flow
-   3.2 Software Architecture
-   3.3 Technology and Tools
-4. Project Plan
-   4.1 Main Development Stages
-   4.2 Expected Schedule
-   4.3 Feasibility Assessment
-5. Expected Results
-6. Evaluation Plan
-   6.1 Evaluation of RQ1
-   6.2 Evaluation of RQ2
-   6.3 Evaluation of RQ3 (Underwriting and Claims)
-   6.4 Threats to Validity
-References
-Appendix A. Task Allocation  (không bắt buộc)
+1. Giới thiệu
+   1.1 Mô tả vấn đề
+   1.2 Mục tiêu nghiên cứu
+   1.3 Phạm vi đề tài                          (BẢNG I)
+   1.4 Phương pháp nghiên cứu                  (BẢNG II)
+2. Cơ sở lý thuyết và các nghiên cứu liên quan
+   2.1 Bảo hiểm vật chất ô tô: cấp đơn và bồi thường trên ví điện tử   (C)
+   2.2 Phân tích ảnh xe cho giám định từ xa và đánh giá tổn thất       (A)
+   2.3 OCR giấy tờ cho thu thập dữ liệu xe và xác minh hồ sơ           (B)
+   2.4 Chấm điểm rủi ro cấp đơn và phát hiện gian lận                  (C)
+   2.5 Bộ máy quyết định dựa trên luật và đề xuất sản phẩm             (D)
+   2.6 So sánh các cách tiếp cận và khoảng trống nghiên cứu            (BẢNG III)
+3. Giải pháp đề xuất
+   3.1 Mô tả giải pháp                          (Hình 1)
+       3.1.1 Luồng mua bảo hiểm (cấp đơn)       (BẢNG IV)
+       3.1.2 Dữ liệu hợp đồng và ảnh mốc
+       3.1.3 Luồng bồi thường                   (BẢNG V, BẢNG VI)
+   3.2 Kiến trúc phần mềm tổng thể              (Hình 2, BẢNG VII, BẢNG VIII)
+   3.3 Công nghệ và công cụ sử dụng             (BẢNG IX)
+4. Kế hoạch dự án
+   4.1 Các giai đoạn phát triển chính           (BẢNG X)
+   4.2 Tiến độ dự kiến                          (BẢNG XI, BẢNG XII)
+   4.3 Đánh giá tính khả thi                    (BẢNG XIII, bảng dữ liệu)
+5. Kết quả dự kiến                              (bảng sản phẩm)
+6. Kế hoạch đánh giá                            (hiện còn ghi "Evaluation Plan")
+   6.1 Đánh giá RQ1
+   6.2 Đánh giá RQ2
+   6.3 Đánh giá RQ3 (cấp đơn và bồi thường)     (bảng chỉ số)
+   6.4 Các yếu tố ảnh hưởng đến tính hợp lệ
+Tài liệu tham khảo
 ```
+
+Sau khi đánh số lại liên tục (lỗi số 7):
+- Bảng dữ liệu ở mục 4.3 → BẢNG XIV.
+- Bảng sản phẩm ở mục 5 → BẢNG XV.
+- Bảng chỉ số ở mục 6.3 → BẢNG XVI.
+
+**Quy ước nhãn** (theo Session 4, Việt hóa):
+- Bảng: "BẢNG I." chữ in hoa, số La Mã, đặt **trên** bảng.
+- Hình: "Hình n." đặt **dưới** hình, viết kiểu câu.
 
 ---
 
@@ -224,291 +286,278 @@ Appendix A. Task Allocation  (không bắt buộc)
 
 Quy trình theo WS 2.1:
 - Tìm trên Google Scholar, chỉ lấy bài **từ 2021 trở lại đây**.
-- Duyệt ít nhất 200 kết quả đầu. Chỉ đọc Abstract và Conclusion để lọc.
-- Tóm tắt mỗi bài bằng research-summary-template, rồi lưu vào collection của nhánh trong **Zotero Group**.
-
-**Từ khóa gợi ý** (dòng có **[UW]** là phần cho underwriting, **[MỚI]** là phần thêm theo sơ đồ 18/11):
+- Duyệt ít nhất 200 kết quả đầu, chỉ đọc Abstract và Conclusion để lọc.
+- Tóm tắt mỗi bài theo 5 ý: phương pháp, dữ liệu, chỉ số đo, kết quả, hạn chế.
+- Lưu vào collection của nhánh trong Zotero Group. Báo cáo đặt mốc **ít nhất 6 bài mỗi nhánh** trước 30/11.
 
 | Nhánh | Từ khóa Google Scholar |
 |---|---|
-| Chung (mục 2.1) | `"motor insurance" claims process automation`, `"embedded insurance" OR "e-wallet" insurance`, `"auto insurance fraud" types`, **[UW]** `"insurance underwriting" automation machine learning`, **[UW]** `"digital insurance distribution" personalization`, **[MỚI]** `"first notice of loss" digital claims`, **[MỚI]** `"consent management" personal data insurance` |
-| A | `"car damage detection" deep learning`, `"vehicle damage assessment" insurance`, `CarDD`, `VehiDE`, **[UW]** `"remote vehicle inspection" insurance`, **[UW]** `"vehicle condition assessment" images` |
-| B | `"license plate recognition" Vietnamese`, `"key information extraction" documents`, `OCR insurance claim documents`, **[UW]** `"vehicle registration" OCR`, **[UW]** `"automatic form filling" document AI`, **[MỚI]** `"human-in-the-loop" OCR verification` |
-| C | `"insurance claim fraud detection" machine learning`, `"auto insurance fraud" imbalanced`, `explainable fraud detection SHAP`, **[UW]** `"claim frequency" GLM Poisson motor insurance`, **[UW]** `"insurance pricing" gradient boosting`, **[UW]** `"discrimination-free" OR fairness insurance pricing`, **[MỚI]** `"cold start" risk scoring insurance` |
-| D | `"claims adjudication" automation rules`, `"straight-through processing" insurance`, `"decision model and notation"`, **[UW]** `"insurance product recommendation"`, **[UW]** `"knowledge-based" OR "constraint-based" recommender system`, **[UW]** `"next best offer" insurance`, **[MỚI]** `"coverage verification" insurance claims`, **[MỚI]** `"delegated authority" OR "approval workflow" claims` |
-
-Gợi ý: mỗi nhánh khoảng **10–12 bài cốt lõi**, chia đều cho hai khâu. Môn học không quy định con số.
+| Chung (2.1) | `"motor insurance" claims process automation`, `"embedded insurance" OR "e-wallet" insurance`, `"insurance underwriting" automation machine learning`, `"first notice of loss" digital claims`, `"consent management" personal data insurance` |
+| A | `"car damage detection" deep learning`, `"vehicle damage assessment" insurance`, `CarDD`, `VehiDE`, `"remote vehicle inspection" insurance`, `change detection Siamese image registration` |
+| B | `"license plate recognition" Vietnamese`, `"key information extraction" documents`, `"vehicle registration" OCR`, `"automatic form filling" document AI`, `"human-in-the-loop" OCR verification` |
+| C | `"insurance claim fraud detection" machine learning`, `"auto insurance fraud" imbalanced`, `explainable fraud detection SHAP`, `"claim frequency" GLM Poisson motor insurance`, `"discrimination-free" insurance pricing`, `"cold start" risk scoring insurance` |
+| D | `"claims adjudication" automation rules`, `"straight-through processing" insurance`, `"decision model and notation"`, `"insurance product recommendation"`, `"constraint-based" recommender system`, `"delegated authority" OR "approval workflow" claims` |
 
 ---
 
-## Bước 4: Nội dung từng mục
+## Bước 4: Nội dung từng mục (theo báo cáo)
 
-### 1.1 Problem Description: 4 đoạn, mỗi nhận định đều có trích dẫn
+### 1.1 Mô tả vấn đề
 
-1. **Bối cảnh:** bảo hiểm vật chất ô tô bán trực tuyến qua ví điện tử. Khách tự mua, không có tư vấn viên và không có giám định viên kiểm tra xe. Khi có sự cố, khách cũng thông báo và nộp hồ sơ trên app.
-2. **Vấn đề ở khâu cấp đơn:**
-   - Khách khó hiểu quyền lợi, điều khoản loại trừ và mức khấu trừ, dễ chọn gói **không phù hợp**. Mua thiếu thì bị từ chối bồi thường hoặc tranh chấp; mua thừa thì tốn phí.
-   - Không kiểm tra xe khi cấp đơn, dẫn tới rủi ro nhận bảo hiểm cho xe đã hỏng.
-   - Gói bán đồng loạt, chưa tận dụng dữ liệu để cá nhân hóa theo rủi ro.
-   - Việc xử lý dữ liệu khách phải có **sự đồng ý** theo quy định.
-3. **Vấn đề ở khâu bồi thường:**
-   - Kiểm tra hợp đồng, thẩm định ảnh và chứng từ thủ công thì chậm và thiếu nhất quán.
-   - Hồ sơ thường thiếu chứng từ, phải bổ sung nhiều vòng.
-   - Kênh trực tuyến có các kiểu gian lận riêng (bảng dưới).
-4. **Khoảng trống nghiên cứu** (giả thuyết, phải kiểm chứng ở vòng 1):
-   - Underwriting và bồi thường thường được nghiên cứu **tách rời**; ít nghiên cứu dùng dữ liệu lúc cấp đơn (ảnh mốc, giấy tờ, điều khoản) để hỗ trợ bồi thường.
-   - Gợi ý sản phẩm bảo hiểm phần lớn dựa trên lịch sử mua (collaborative filtering), ít nghiên cứu kết hợp **luật nghiệp vụ, nhu cầu khách và điểm rủi ro** cho bảo hiểm xe trên ví điện tử.
-   - Thiếu khả năng giải thích cho cả gói được đề xuất lẫn số tiền và quyết định bồi thường; ít nghiên cứu gắn tự động hóa với **phân cấp thẩm quyền phê duyệt**.
+Báo cáo đã có 4 đoạn: bối cảnh (kênh ví điện tử, Luật Kinh doanh bảo hiểm, Luật Bảo vệ dữ liệu cá nhân) → vấn đề ở khâu cấp đơn → vấn đề ở khâu bồi thường → ba giả thuyết khoảng trống G1–G3.
+- Mỗi nhận định cần trích dẫn.
+- Đoạn cuối kết bằng số liệu về tính cấp thiết.
+- Ba chỗ "[cần trích dẫn]" cần số liệu: quy mô thị trường và tỷ trọng kênh số; thời gian xử lý hồ sơ; tỷ lệ hoặc thiệt hại do gian lận.
 
-   Đoạn này kết thúc bằng tính cấp thiết, có số liệu kèm trích dẫn.
+**Rủi ro và gian lận theo bước** (dùng làm kịch bản kiểm thử ở 6.2):
 
-**Các rủi ro và kiểu gian lận theo khâu** (dùng cho 1.1 và làm kịch bản kiểm thử):
-
-| Khâu | Rủi ro / gian lận | Dấu hiệu nhận biết | Bước xử lý |
+| Khâu | Rủi ro / gian lận | Dấu hiệu | Bước xử lý |
 |---|---|---|---|
-| Cấp đơn | Khai sai thông tin xe (năm sản xuất, mục đích sử dụng, giá trị) | Thông tin khai khác giấy đăng ký xe | M3 (B, khách xác nhận), M6 (C) |
-| Cấp đơn | Xe không đủ điều kiện nhận bảo hiểm | Không đạt điều kiện cơ bản (ví dụ loại xe, mục đích sử dụng ngoài phạm vi) | M3 (B), M7 (D) |
-| Cấp đơn | Mua bảo hiểm cho xe đã hỏng | Ảnh tự giám định có hư hỏng; ảnh thiếu góc hoặc kém chất lượng | M5 (A), M7 (D) |
-| Cấp đơn | Chọn gói không phù hợp với nhu cầu và rủi ro | Xe hay đỗ ngoài trời ở vùng ngập nhưng không có điều khoản thủy kích… | M7 (D) |
-| Bồi thường | Sự cố ngoài hiệu lực hoặc ngoài phạm vi hợp đồng | Thời điểm sự cố ngoài thời hạn; hạng mục thuộc điều khoản loại trừ | B3 (Kiểm tra hợp đồng) |
-| Bồi thường | Dùng lại ảnh cũ hoặc ảnh xe khác | Ảnh trùng; biển số trong ảnh khác hợp đồng | B4a, B4b, B5 |
-| Bồi thường | Tổn thất có từ trước | Tổn thất đã có trong ảnh mốc; sự cố ngay sau ngày hiệu lực | B4a (A), B5 (C), B6 (D) |
-| Bồi thường | Chứng từ sai hoặc không khớp | Biên bản, báo giá không khớp mô tả sự cố hoặc hợp đồng | B4b (B), B5 (C) |
-| Bồi thường | Nâng khống báo giá sửa chữa | Báo giá vượt bảng giá tham chiếu | B4b (B), B6 (D) |
-| Bồi thường | Bồi thường trùng hoặc vượt giới hạn | Hạng mục đã thanh toán trước đó; tổng vượt giới hạn trách nhiệm | B6 (D) |
-| Bồi thường | Claim lặp lại, đường dây gian lận | Từ 2 claim trong 12 tháng; dùng chung thiết bị hoặc tài khoản ví (lịch sử giao dịch) | B5 (C) |
+| Cấp đơn | Khai sai thông tin xe | Thông tin khai khác giấy đăng ký | M3 (B, khách xác nhận), M6 |
+| Cấp đơn | Xe không đủ điều kiện nhận | Loại xe, mục đích sử dụng ngoài phạm vi | M3, M7 |
+| Cấp đơn | Mua bảo hiểm cho xe đã hỏng | Ảnh tự giám định có hư hỏng; ảnh thiếu góc | M5, M7 |
+| Cấp đơn | Chọn gói không phù hợp | Đỗ ngoài trời ở vùng ngập nhưng không có điều khoản thủy kích… | M7 |
+| Bồi thường | Ngoài hiệu lực hoặc ngoài phạm vi hợp đồng | Thời điểm sự cố ngoài thời hạn; hạng mục bị loại trừ | B3 |
+| Bồi thường | Dùng lại ảnh cũ hoặc ảnh xe khác | Ảnh trùng; biển số không khớp hợp đồng | B4a, B4b, B5 |
+| Bồi thường | Tổn thất có từ trước | Tổn thất đã có trong ảnh mốc; sự cố ngay sau ngày hiệu lực | B4a, B5, B6 |
+| Bồi thường | Chứng từ sai, không khớp | Biên bản, báo giá không khớp mô tả sự cố hoặc hợp đồng | B4b, B5 |
+| Bồi thường | Nâng khống báo giá | Vượt bảng giá tham chiếu | B4b, B6 |
+| Bồi thường | Bồi thường trùng hoặc vượt giới hạn | Hạng mục đã thanh toán; tổng vượt giới hạn trách nhiệm | B6 |
+| Bồi thường | Claim lặp lại, đường dây | Từ 2 claim trong 12 tháng; dùng chung thiết bị hoặc tài khoản ví | B5 |
 
-### 1.2 Mục tiêu và câu hỏi nghiên cứu (đoạn tiếng Anh dán thẳng vào bài)
+### 1.2 Mục tiêu và câu hỏi nghiên cứu (theo báo cáo)
 
-**Main objective:** *To develop and evaluate, within 12 weeks, a prototype AI-driven platform that supports both the purchase flow (remote vehicle inspection, risk assessment, package and deductible recommendation) and the claim flow (contract check, claim verification, fraud detection and preliminary settlement) of motor physical damage insurance sold through an e-wallet application, with final approval kept within delegated human authority.*
+**Mục tiêu tổng quát:** đề xuất và thiết kế một giải pháp ứng dụng AI cho hai luồng:
+- **Luồng mua:** giám định xe từ xa, đánh giá rủi ro, đề xuất quyền lợi/gói và mức khấu trừ.
+- **Luồng bồi thường:** kiểm tra hợp đồng, xác minh hồ sơ, phát hiện gian lận, đề xuất số tiền bồi thường sơ bộ.
 
-- **O1:** *To review and compare existing approaches to motor insurance underwriting, product recommendation, claim verification and fraud detection (weeks 1–2).*
-- **O2:** *To design and implement a prototype integrating four modules (vehicle image analysis, document OCR, risk scoring and a rule-based decision engine) across the purchase and claim flows, linked by contract data and baseline photos (weeks 3–9).*
-- **O3:** *To evaluate the prototype against baselines using quantitative metrics, an expert judgment study and a user study (weeks 10–11).*
+Áp dụng cho ô tô bán qua ứng dụng ví điện tử. Quyết định cuối cùng do người có thẩm quyền đưa ra. Nên thêm mốc "trong hai sprint (26/11–08/12/2026)" (lỗi số 11).
 
-- **RQ1** (trả lời ở Ch.2): *What approaches have been proposed for automating motor insurance underwriting (risk assessment and product recommendation), claim verification and fraud detection, and what are their strengths and limitations?*
-- **RQ2** (trả lời ở Ch.3): *How can an AI-driven platform that combines vehicle image analysis, document OCR, risk scoring and rule-based decision making be designed and implemented to support both the purchase flow and the claim flow on an e-wallet platform, using contract data and baseline photos as the link between them?*
-- **RQ3** (trả lời ở **Ch.6**): *To what extent does the platform improve (a) the suitability of recommended packages and deductibles and the consistency of underwriting decisions, and (b) claim fraud detection performance, processing time and the consistency of preliminary settlement decisions, compared with baselines?*
+**Mục tiêu cụ thể:**
+1. Đề xuất và so sánh các giải pháp cho hai luồng, tổng hợp thành bảng so sánh, chỉ ra **ít nhất ba khoảng trống nghiên cứu**.
+2. Hoàn thành **thiết kế** giải pháp cho hai luồng, kèm kiến trúc phần mềm và đặc tả dữ liệu trao đổi giữa các thành phần.
+3. Xây dựng **kế hoạch đánh giá** với chỉ số, dữ liệu và mốc so sánh cụ thể cho từng phần và toàn hệ thống.
 
-### 1.3 Scope
+**Câu hỏi nghiên cứu:**
+- **RQ1 (Chương 2):** Những cách tiếp cận nào đã được đề xuất để tự động hóa khâu cấp đơn (đánh giá rủi ro, đề xuất sản phẩm), xác minh hồ sơ bồi thường và phát hiện gian lận trong bảo hiểm xe cơ giới? Điểm mạnh và hạn chế của chúng là gì?
+- **RQ2 (Chương 3):** Giải pháp phân tích ảnh xe, OCR giấy tờ, chấm điểm rủi ro và bộ máy quyết định dựa trên luật cần được thiết kế thế nào để phục vụ cả luồng mua và luồng bồi thường trên ví điện tử, với dữ liệu hợp đồng và ảnh mốc làm cầu nối?
+- **RQ3 (Chương 6):** Giải pháp được đánh giá bằng tiêu chí, dữ liệu và cách so sánh nào để chứng minh mức cải thiện về **(a)** tính phù hợp của gói đề xuất và tính nhất quán của quyết định cấp đơn, **(b)** hiệu quả phát hiện gian lận, thời gian xử lý và tính nhất quán của số tiền bồi thường sơ bộ? Kết quả đánh giá sơ bộ ra sao?
+
+### 1.3 Phạm vi (BẢNG I)
 
 | Trong phạm vi | Ngoài phạm vi |
 |---|---|
-| Bảo hiểm vật chất cho **ô tô con cá nhân** | Bảo hiểm TNDS bắt buộc, tai nạn người ngồi trên xe, xe kinh doanh vận tải |
-| **Luồng mua** M1–M7: nhập nhu cầu và **ghi nhận sự đồng ý xử lý dữ liệu**, đọc giấy đăng ký (khách xác nhận), chụp ảnh tự giám định, điểm rủi ro, quyết định và đề xuất gói | **Xây dựng biểu phí theo phương pháp định phí bảo hiểm (actuarial)**. Phí tính từ một biểu phí cho sẵn hoặc giả định |
-| Đề xuất trong **danh mục có sẵn**: quyền lợi, điều khoản bổ sung, các mức khấu trừ | Thiết kế sản phẩm bảo hiểm mới |
-| **Luồng bồi thường** B1–B6: tổn thất bộ phận, kiểm tra hợp đồng, 4 module, số tiền **sơ bộ**, vòng bổ sung hồ sơ | Tổn thất toàn bộ, mất cắp cả xe; **giám định hiện trường thực tế** (hệ thống chỉ tạo yêu cầu và nhận kết quả giám định) |
-| Kết quả "hồ sơ rõ và dưới ngưỡng" được **duyệt theo ủy quyền** với ngưỡng cấu hình được | Xây chính sách phân cấp ủy quyền thật của doanh nghiệp |
-| Quyết định **không nhận bảo hiểm** và **từ chối bồi thường** luôn **trình người có thẩm quyền**; từ chối bồi thường phải thông báo lý do | Hệ thống tự động từ chối |
-| Dữ liệu công khai, giả lập, hoặc đã ẩn danh hóa **có sự đồng ý** của khách | Dùng thuộc tính nhạy cảm (giới tính…) để định giá hay đề xuất; dữ liệu ngoài phạm vi khách đã đồng ý |
-| App ví mô phỏng, thanh toán mô phỏng | Tích hợp ví thật, thanh toán thật, hệ thống lõi của công ty bảo hiểm, thiết bị gắn xe (telematics) |
+| Bảo hiểm vật chất cho ô tô con cá nhân | TNDS bắt buộc, tai nạn người ngồi trên xe, xe kinh doanh vận tải |
+| Luồng mua M1–M8: nhu cầu và đồng ý, giấy đăng ký do khách xác nhận, ảnh tự giám định, điểm rủi ro, quyết định và đề xuất gói | Xây biểu phí bằng phương pháp định phí; phí lấy từ biểu phí cho sẵn hoặc giả định |
+| Đề xuất trong danh mục có sẵn: quyền lợi, điều khoản bổ sung, các mức khấu trừ | Thiết kế sản phẩm bảo hiểm mới |
+| Luồng bồi thường B1–B7: tổn thất bộ phận, kiểm tra hợp đồng, số tiền sơ bộ, vòng bổ sung hồ sơ | Tổn thất toàn bộ, mất cắp cả xe; giám định hiện trường thực tế (hệ thống chỉ gửi yêu cầu, nhận kết quả) |
+| Hồ sơ "rõ và dưới ngưỡng" duyệt theo ủy quyền với ngưỡng cấu hình được | Chính sách phân cấp ủy quyền thật của doanh nghiệp |
+| Không nhận bảo hiểm và từ chối bồi thường luôn do người có thẩm quyền quyết định; từ chối phải thông báo lý do | Hệ thống tự động từ chối |
+| Dữ liệu công khai, giả lập hoặc đã ẩn danh hóa có sự đồng ý | Thuộc tính nhạy cảm; dữ liệu ngoài phạm vi khách đã đồng ý |
+| Ứng dụng ví và thanh toán mô phỏng | Ví thật, thanh toán thật, hệ thống lõi, telematics |
+| Hai sprint (26/11–08/12/2026): tổng quan, thiết kế, kế hoạch đánh giá, PoC tùy chọn | Prototype tích hợp đầy đủ hai luồng, nghiên cứu với người dùng (giai đoạn sau) |
 
-### 1.4 Research Methodology
+### 1.4 Phương pháp nghiên cứu (BẢNG II)
 
-- **Cách tiếp cận:** Design Science Research, theo quy trình 6 bước của Peffers và cộng sự (2007).
-- **Ánh xạ 8 chiến lược của khung ABC:**
+- **Cách tiếp cận:** Design Science Research, 6 hoạt động theo Peffers và cộng sự [3]. Đây là nghiên cứu tìm giải pháp (solution-seeking), nên cần thêm các nghiên cứu tìm tri thức (knowledge-seeking) để đánh giá sản phẩm.
+- **Ánh xạ khung ABC** [4], cột cuối theo báo cáo:
 
-| Chiến lược | Áp dụng vào đề tài | Làm được trong 12 tuần? |
+| Chiến lược | Áp dụng vào đề tài | Trong 2 sprint |
 |---|---|---|
 | Field study | Quan sát quy trình cấp đơn và bồi thường thật | Chỉ khi có quyền tiếp cận |
-| Field experiment | Chạy thử đề xuất gói với khách thật trên app | Khó |
-| **Experimental simulation** | (a) Người dùng thử luồng mua M1–M7, lần có và lần không có đề xuất gói; (b) giám định viên xử lý hồ sơ giả lập qua B1–B6, kể cả vòng bổ sung | **Chọn (Study 3)** |
-| **Laboratory experiment** | Benchmark A, B, C; đánh giá offline bộ đề xuất; kiểm thử bộ luật D | **Chọn (Study 2)** |
-| **Judgment study** | Phỏng vấn chuyên gia **cấp đơn, sản phẩm, bồi thường** và **người có thẩm quyền phê duyệt** | **Chọn (Study 1)** |
-| Sample study | Khảo sát khách mua bảo hiểm qua ví về khó khăn khi chọn gói | Phù hợp; có thể làm kèm Study 1 |
-| Formal theory | Phân loại các tín hiệu rủi ro và gian lận từ tài liệu | Làm phụ, đưa vào 2.6 |
-| Computer simulation | Mô phỏng danh mục hợp đồng và dòng hồ sơ để thử ngưỡng ủy quyền | Làm phụ cho nhánh D |
+| Field experiment | Chạy thử đề xuất gói với khách thật | Không |
+| Experimental simulation | Người dùng thử luồng mua có và không có đề xuất gói; giám định viên xử lý hồ sơ giả lập B1–B7 | **Study 3:** thiết kế ở Sprint 2, thực hiện giai đoạn sau |
+| Laboratory experiment | Đánh giá offline A, B, C trên dữ liệu công khai; kiểm thử bộ luật D | **Study 2:** Sprint 2, tùy chọn |
+| Judgment study | Phỏng vấn chuyên gia cấp đơn, sản phẩm, bồi thường, người có thẩm quyền | **Study 1:** Sprint 1 |
+| Sample study | Khảo sát khách mua bảo hiểm qua ví | Có thể làm kèm Study 1 |
+| Formal theory | Phân loại tín hiệu rủi ro và gian lận | Phụ, đưa vào 2.6 |
+| Computer simulation | Mô phỏng dòng hồ sơ để thử ngưỡng ủy quyền | Phụ, cho nhánh D |
 
-- **Chuỗi 3 nghiên cứu:**
-  - **Study 1 – Judgment study (tuần 1–2):** chuyên gia xác nhận luật nhận bảo hiểm, luật đề xuất gói và mức khấu trừ, luật kiểm tra hợp đồng, tín hiệu gian lận, cách tính số tiền sơ bộ, **ngưỡng "dưới ngưỡng" và phân cấp ủy quyền**. Có thể kèm khảo sát ngắn với khách.
-  - **Study 2 – Laboratory experiment (tuần 10):** đo từng module trên bộ dữ liệu.
-  - **Study 3 – Experimental simulation (tuần 11):** khoảng 15–20 người thử luồng mua; 3–5 giám định viên thử luồng bồi thường.
+**Study 1 (2–3 chuyên gia), bộ câu hỏi cần có:**
+- Luật nhận bảo hiểm; luật đề xuất gói và mức khấu trừ.
+- Luật kiểm tra hợp đồng.
+- Tín hiệu gian lận.
+- Cách tính số tiền sơ bộ.
+- Giá trị ngưỡng ủy quyền.
+- Điều kiện "đủ dữ liệu" của C.
+- Cách xử lý khi người duyệt không đồng ý với đề xuất của hệ thống.
 
-### Chương 2: Background and Related Work
+### Chương 2
 
-- **2.1 (nhánh C viết, theo Bước 5):**
-  - Sản phẩm bảo hiểm vật chất ô tô: quyền lợi, điều khoản bổ sung, loại trừ, mức khấu trừ, giới hạn trách nhiệm.
-  - Quy trình cấp đơn và bồi thường; kênh bán qua ví điện tử.
-  - Phân cấp thẩm quyền phê duyệt trong doanh nghiệp bảo hiểm.
-  - Pháp lý: Luật Kinh doanh bảo hiểm 2022, quy định về tư vấn, bán bảo hiểm và bảo vệ dữ liệu cá nhân (cần kiểm tra văn bản hiện hành).
-- **2.2–2.5 (mỗi người một mục):** cùng mạch viết phương pháp → kết quả → hạn chế, chia **hai tiểu mục** cho khâu cấp đơn và khâu bồi thường.
-- **2.6 (trưởng nhóm):** TABLE I so sánh các cách tiếp cận, chốt khoảng trống, khớp với 1.1.
+- **2.1 (Châu):** sản phẩm (quyền lợi, điều khoản bổ sung, loại trừ, khấu trừ, giới hạn trách nhiệm); quy trình truyền thống; bảo hiểm nhúng và FNOL; phân cấp thẩm quyền và nguyên tắc hai người duyệt. Pháp lý dẫn [1] Luật 08/2022/QH15, [2] Luật 91/2025/QH15, [5] Nghị định 356/2025/NĐ-CP. Cần kiểm tra lại tên đầy đủ và ngày ban hành của [5].
+- **2.2–2.5:** mạch viết phương pháp → kết quả → hạn chế, chia hai tiểu mục theo khâu cấp đơn và khâu bồi thường.
+- **2.6 (Minh):** BẢNG III so sánh theo 5 tiêu chí; chốt G1–G3. Sau đó sửa lại đoạn 4 của mục 1.1 cho khớp.
 
-### 3.1 Solution Description
+### 3.1 Mô tả giải pháp
 
-Viết lại **Phần 0.2** thành văn tiếng Anh, theo đúng thứ tự bước M1–M7 và B1–B6, và chèn **Fig. 1** (`Nhom5_Luong-nghiep-vu_Underwriting.png`). Mỗi tiểu mục cần nêu:
+Hình 1 là `Flow dich vu.jpg`.
+- **3.1.1 Luồng mua:** BẢNG IV (M1–M8), ba kết quả của M7, vai trò của A, B, C, D.
+- **3.1.2 Dữ liệu hợp đồng và ảnh mốc:** thời điểm chụp là bằng chứng phân biệt tổn thất mới với tổn thất có sẵn. Gợi ý: bảo đảm toàn vẹn ảnh mốc bằng **mã băm và nhật ký truy cập**; nêu thời hạn lưu trữ theo quy định.
+- **3.1.3 Luồng bồi thường:** BẢNG V (B1–B7), ba kết quả của B6, vai trò của A, B, C, D, **quy tắc vòng B7 đã chốt** (lỗi số 9).
 
-- **3.1.1 Purchase Flow:**
-  - Sự đồng ý xử lý dữ liệu ở M1.
-  - Vai trò người dùng ở M3 (xác nhận kết quả OCR).
-  - Điều kiện "nếu đủ dữ liệu" của C ở M6. Khi không đủ dữ liệu, D quyết định chỉ bằng luật.
-  - Ba kết quả của M7 và ai xử lý từng kết quả.
-- **3.1.2 Contract Data and Baseline Photos:** dữ liệu lưu cùng hợp đồng và vì sao **thời điểm chụp** ảnh mốc quan trọng (làm bằng chứng tổn thất có sẵn).
-- **3.1.3 Claim Flow:**
-  - B3 chạy trước để loại sớm hồ sơ ngoài hiệu lực hoặc ngoài phạm vi.
-  - A và B chạy song song ở B4.
-  - 4 thành phần của số tiền sơ bộ ở B6.
-  - Vòng bổ sung hồ sơ / kết quả giám định.
-  - Ba kết quả gắn với thẩm quyền.
-
-**Cách tính số tiền bồi thường sơ bộ (B6):**
+**Số tiền bồi thường sơ bộ (BẢNG VI):**
 
 | Thành phần | Nghĩa | Nguồn dữ liệu |
 |---|---|---|
 | Tổn thất hợp lệ | Chi phí sửa chữa, thay thế hợp lý của các hạng mục **thuộc phạm vi**: đã loại hạng mục trùng tổn thất có sẵn và hạng mục bị loại trừ, đã áp khấu hao nếu điều khoản quy định | A (bộ phận, mức độ, mới hay có sẵn), B (báo giá), bảng giá tham chiếu, điều khoản |
 | Giới hạn trách nhiệm | Mức chi trả tối đa theo hợp đồng | Dữ liệu hợp đồng |
-| Mức khấu trừ | Phần khách tự chịu mỗi vụ | Dữ liệu hợp đồng (đã chọn lúc mua ở M7) |
-| Phần đã thanh toán (nếu có) | Số tiền đã tạm ứng hoặc đã chi trước đó cho hồ sơ | Lịch sử giao dịch, lịch sử bồi thường |
+| Mức khấu trừ | Phần khách tự chịu mỗi vụ, chọn ở M7 | Dữ liệu hợp đồng |
+| Phần đã thanh toán (nếu có) | Số tiền đã tạm ứng hoặc đã chi trước đó | Lịch sử giao dịch, lịch sử bồi thường |
 
-Công thức minh họa: **Số tiền sơ bộ = min(Tổn thất hợp lệ − Mức khấu trừ, Giới hạn trách nhiệm) − Phần đã thanh toán**. Cần **chốt với chuyên gia ở Study 1**, vì mỗi sản phẩm có thể áp các thành phần theo thứ tự khác nhau.
+Công thức minh họa: **Số tiền sơ bộ = min(Tổn thất hợp lệ − Mức khấu trừ; Giới hạn trách nhiệm) − Phần đã thanh toán.** Thứ tự áp dụng các thành phần cần chốt ở Study 1.
 
-### 3.2 Software Architecture: vẽ thành Fig. 2 (Fig. 1 là sơ đồ nghiệp vụ)
+### 3.2 Kiến trúc phần mềm tổng thể (theo `Nhom5_Muc_3.2_Kien-truc-tong-the.docx`)
 
-```text
-[App ví (mô phỏng)]
-  ├─ Luồng mua: M1 nhu cầu + đồng ý ─► M2 giấy đăng ký ─► M4 ảnh xe
-  └─ Luồng bồi thường: B1 thông báo sự cố ─► B2 hồ sơ ─► (↺ bổ sung)
-                    │
-                    ▼
-[Backend / Workflow Orchestrator (API + máy trạng thái)]
-   ├─► Consent & Customer Service       (lưu bản ghi đồng ý)
-   ├─► Document OCR Service       (B)   M3 đọc + đối chiếu → khách xác nhận │ B4b chứng từ, báo giá
-   ├─► Vehicle Image Service      (A)   M5 giám định xe, ảnh mốc            │ B4a so với ảnh mốc
-   ├─► Risk Scoring Service       (C)   M6 rủi ro (nếu đủ dữ liệu)          │ B5 điểm gian lận
-   ├─► Decision Engine (rules)    (D)   M7 nhận + gói + khấu trừ + phí      │ B3 luật kiểm tra hợp đồng, B6 số tiền sơ bộ
-   ├─► Policy & Contract Store          hợp đồng, điều khoản/loại trừ, khấu trừ, ảnh mốc + thời điểm chụp, lịch sử giao dịch
-   └─► Approval Workflow                duyệt theo ủy quyền │ trình người có thẩm quyền │ giao việc cho người thẩm định / giám định viên
-                    │
-                    ▼
-[Dashboard: người thẩm định, giám định viên, người có thẩm quyền]
-      Lưu trữ: CSDL quan hệ + kho lưu file (ảnh mốc, ảnh tổn thất, giấy tờ, biên bản)
-      Cấu hình: danh mục quyền lợi/gói, các mức khấu trừ, biểu phí giả định, bảng giá phụ tùng, bộ luật, ngưỡng ủy quyền
-```
+**Kiểu kiến trúc:** hướng dịch vụ. Mỗi dịch vụ A, B, C, D là một container riêng, cung cấp REST API. Bộ điều phối luồng nghiệp vụ dùng máy trạng thái để điều phối M1–M8 và B1–B7.
 
-- **Máy trạng thái** (state machine) là bắt buộc ở luồng bồi thường, vì có vòng bổ sung hồ sơ quay lại B3 và B6.
-- B4a và B4b gọi **song song**.
-- API contract cần chốt sớm (xem Phần II, mục 5).
+**Ba lý do chọn kiểu kiến trúc này:**
+1. Bốn nhánh phát triển song song bằng các thư viện khác nhau.
+2. Mỗi dịch vụ phục vụ cả hai luồng (A ở M5 và B4a; D ở M7, B3 và B6).
+3. Luồng bồi thường có bước chạy song song và vòng lặp, nên cần giữ trạng thái hồ sơ tập trung.
 
-### 3.3 Technology and Tools (ứng viên, phải biện luận ở vòng 3)
+**Giới hạn trong 2 sprint:**
+- Không dùng API gateway, hàng đợi sự kiện hay CSDL riêng cho từng dịch vụ.
+- Toàn bộ chạy bằng Docker Compose trên một máy, dùng chung một kho dữ liệu.
+- Bộ điều phối gọi các dịch vụ **đồng bộ**. Nếu xử lý ảnh làm chậm luồng chính, chuyển tác vụ ảnh sang hàng đợi tác vụ.
 
-| Thành phần | Ứng viên |
+**Hình 2 – năm tầng:**
+
+| Tầng | Thành phần |
 |---|---|
-| Backend, điều phối | Python, FastAPI; máy trạng thái (thư viện state machine) hoặc workflow engine (Camunda/BPMN) cho vòng bổ sung hồ sơ và luồng phê duyệt; hàng đợi cho tác vụ ảnh |
-| A | Ultralytics YOLO (phát hiện, phân vùng); Mask R-CNN làm đối chứng; mô hình phân loại góc chụp và chất lượng ảnh |
-| B | PaddleOCR, VietOCR hoặc Tesseract; VLM trích xuất trường có cấu trúc; màn hình cho khách xác nhận và sửa trường |
-| C | **Cấp đơn:** GLM Poisson/Tweedie (statsmodels, scikit-learn), LightGBM, kèm luật xử lý khi **không đủ dữ liệu**. **Gian lận:** XGBoost hoặc LightGBM, imbalanced-learn. **Chung:** SHAP; Fairlearn |
-| D | Bảng quyết định (DMN) hoặc thư viện rule Python cho: luật nhận bảo hiểm, luật đề xuất gói và mức khấu trừ, luật kiểm tra hợp đồng, luật tính số tiền sơ bộ, **ngưỡng ủy quyền**; mô hình gợi ý bằng học máy làm đối chứng (không bắt buộc) |
-| Dữ liệu và hạ tầng | PostgreSQL, kho lưu file tương thích S3, Docker, GitHub, GPU của Colab hoặc Kaggle |
-| Giao diện | React hoặc Flutter web cho app mô phỏng; Streamlit cho dashboard |
+| Kênh người dùng | Ứng dụng ví mô phỏng (M1, M2, M4, B1, B2, B7); bảng điều khiển cho người thẩm định, giám định viên, người có thẩm quyền |
+| Điều phối nghiệp vụ | Bộ điều phối (API + máy trạng thái, xác thực, phân quyền); dịch vụ đồng ý và khách hàng; luồng phê duyệt (không tự động từ chối) |
+| Dịch vụ AI | A – ảnh xe; B – giấy tờ; C – chấm điểm; D – bộ máy quyết định |
+| Dữ liệu | Kho hợp đồng và ảnh mốc (PostgreSQL + MinIO); kho khách hàng và bản ghi đồng ý; **nhật ký quyết định chỉ ghi thêm, không sửa** |
+| Vận hành và giám sát | Model registry (MLflow) cho A, B, C; bộ luật D quản lý phiên bản như cấu hình; giám sát (Prometheus, Grafana); huấn luyện lại khi có drift (giai đoạn sau) |
+| Xuyên suốt | Xác thực OAuth2/JWT, phân quyền theo vai trò, TLS; kiểm tra phạm vi đồng ý trước khi chuyển dữ liệu cá nhân [2], [5] |
 
-### 4.2 Expected Schedule: 12 tuần
+Bên ngoài hệ thống: giám định hiện trường. Hệ thống chỉ gửi yêu cầu và nhận kết quả, dùng ở B6 và B7.
 
-| Tuần | Công việc | Mốc |
+### 3.3 Công nghệ và công cụ (BẢNG IX trong báo cáo)
+
+| Thành phần | Công nghệ ứng viên | Lý do (cần biện luận dựa trên Chương 2) |
 |---|---|---|
-| 1–2 | Tổng quan tài liệu, Study 1 (chuyên gia cấp đơn, bồi thường, phê duyệt), xin quyền dùng dữ liệu | M1: chốt yêu cầu, danh mục quyền lợi và mức khấu trừ, bộ luật và ngưỡng ủy quyền ban đầu |
-| 3–4 | Chuẩn bị dữ liệu (gán nhãn, giả lập hợp đồng, hồ sơ, lịch sử giao dịch), thiết kế kiến trúc, máy trạng thái và API của hai luồng | M2: thiết kế xong |
-| 5–7 | Phát triển **luồng mua** và **luồng bồi thường** song song (mỗi nhánh làm cả hai) | |
-| 8 | Ghép nối, kể cả vòng bổ sung hồ sơ | M3: demo đầu tiên **cả hai luồng** |
-| 9 | Kiểm thử hệ thống, chuẩn bị nghiên cứu với người dùng | |
-| 10–11 | Study 2 và Study 3 | M4: có kết quả đánh giá |
-| 12 | Viết luận văn, hoàn thiện mã nguồn | M5: nộp bài |
+| A – phát hiện, phân vùng tổn thất | YOLOv8-seg / YOLO11-seg; Mask R-CNN làm mốc so sánh [9], [10] | Cân bằng độ chính xác và độ trễ [11]; xuất được sang ONNX |
+| A – góc chụp, chất lượng ảnh | MobileNet-V2 / EfficientNet-B0 [6]; OpenCV (phương sai Laplacian, histogram) | Kiểm tra trước khi nhận ảnh cấp đơn |
+| A – so với ảnh mốc | OpenCV (ORB/SIFT, homography); Siamese hoặc SSIM theo bộ phận | **Còn thiếu trích dẫn** |
+| B – OCR, trích xuất | PaddleOCR, VietOCR hoặc Tesseract; VLM; màn hình xác nhận và sửa | Quang biện luận (dựa trên [22]–[26]) |
+| C – chấm điểm | statsmodels / scikit-learn (GLM Poisson, Tweedie); LightGBM, XGBoost; imbalanced-learn; SHAP; Fairlearn | Châu biện luận |
+| D – quyết định, điều phối | Bảng quyết định DMN hoặc thư viện rule Python; Camunda/BPMN hoặc thư viện máy trạng thái | Minh biện luận |
+| Nền tảng, dữ liệu | Python, FastAPI, PostgreSQL, MinIO, Docker Compose, GitHub, GPU Colab/Kaggle | — |
+| Vận hành, bảo mật | MLflow, Prometheus, Grafana; OAuth2/JWT, TLS | Theo mục 3.2 |
+| Giao diện | React hoặc Flutter web (ứng dụng mô phỏng); Streamlit (bảng điều khiển) | — |
 
-Nếu chậm tiến độ, ưu tiên **luồng bồi thường hoàn chỉnh** (B1–B6 và vòng bổ sung) và **luồng mua tối giản** (đề xuất gói bằng luật, C chỉ chạy khi đủ dữ liệu, không làm mô hình gợi ý bằng học máy).
+### 4. Kế hoạch dự án
 
-### 4.3 Feasibility: rủi ro và dữ liệu
+- **4.1:** phân bổ 6 hoạt động DSR vào hai sprint (BẢNG X). Đầu ra chính là đề cương và bản thiết kế; PoC là tùy chọn.
+- **4.2:** lịch theo ngày (BẢNG XI) và các mốc (BẢNG XII, xem phần "Lịch 2 sprint" ở trên).
+- **4.3:** các rủi ro chính và cách xử lý.
 
-| Rủi ro | Cách xử lý |
-|---|---|
-| **Không có dữ liệu cấp đơn và mua gói của Việt Nam hay của ví điện tử** | Dùng các bộ nước ngoài (bảng dưới) để kiểm chứng phương pháp; dùng dữ liệu giả lập để chạy luồng trên prototype |
-| C lúc mua thường **không đủ dữ liệu** (khách mới) | Thiết kế D quyết định được chỉ bằng luật; đo tỷ lệ hồ sơ có điểm rủi ro |
-| Luồng bồi thường có vòng lặp, khó kiểm thử | Mô hình hóa bằng máy trạng thái; kịch bản kiểm thử có ít nhất 1 vòng bổ sung |
-| Phạm vi rộng, khối lượng tăng | Áp thứ tự ưu tiên ở 4.2; chốt API sớm; demo tích hợp ở tuần 8 |
-| Công bằng và quy định trong định giá, tư vấn | Không dùng thuộc tính nhạy cảm; đề xuất kèm lý do; quyết định bất lợi luôn trình người có thẩm quyền |
-| Thiếu người tham gia Study 1 và 3 | Tuyển 15–20 người dùng thử, 3–5 chuyên gia (gồm người có thẩm quyền phê duyệt) ngay từ tuần 1 |
-| CarDD phải xin phép | Gửi yêu cầu sớm; dùng thêm VehiDE |
-| Thiếu GPU | Colab hoặc Kaggle, mô hình cỡ nhỏ |
+| Rủi ro | Mức | Cách xử lý |
+|---|---|---|
+| Khối lượng lớn so với hai tuần | Cao | Cố định đầu ra; PoC tùy chọn; ưu tiên luồng bồi thường; họp nhanh hằng ngày |
+| Không tiếp cận được chuyên gia cho Study 1 | Cao | Liên hệ sớm; dùng quy tắc bảo hiểm công khai làm nguồn thay thế |
+| Thiếu dữ liệu cấp đơn của Việt Nam | Trung bình | Bộ dữ liệu nước ngoài để kiểm chứng phương pháp; dữ liệu giả lập cho luồng |
+| CarDD phải xin phép | Trung bình | Dùng VehiDE thay thế |
+| C thường không đủ dữ liệu khi cấp đơn | Trung bình | D quyết định được chỉ bằng luật; đo tỷ lệ hồ sơ đủ dữ liệu |
+| Trích dẫn không thống nhất | Thấp | Zotero Group, chuẩn IEEE |
+| Thiếu GPU | Thấp | Colab, Kaggle, mô hình nhỏ |
 
-**Bộ dữ liệu công khai đã kiểm tra:**
+**Bộ dữ liệu công khai:**
 
 | Nhánh | Bộ dữ liệu | Dùng cho | Lưu ý |
 |---|---|---|---|
-| A | **CarDD**: 4.000 ảnh, 6 loại tổn thất | Phát hiện tổn thất | Phải xin phép PIC Lab; chỉ dùng cho nghiên cứu |
-| A | **VehiDE**: 13.945 ảnh, hơn 32.000 vùng, 8 loại (nhóm tác giả Việt Nam, KSE 2023 / JIT 2024) | Phát hiện tổn thất, bối cảnh Việt Nam | Kiểm tra giấy phép |
-| B | Biển số Việt Nam (Roboflow); **MC-OCR 2021** (hóa đơn tiếng Việt chụp bằng điện thoại) | Đọc biển số, đọc báo giá | Kiểm tra giấy phép |
-| C – gian lận | **Vehicle Claim Fraud Detection** (Kaggle): 15.420 hồ sơ, khoảng 6% gian lận | Chấm điểm gian lận | Không phải dữ liệu Việt Nam |
-| C – cấp đơn | **freMTPL2freq** (OpenML): 678.013 hợp đồng, có số claim và thời gian hiệu lực; giấy phép GPL-2 | Mô hình tần suất claim (GLM Poisson so với GBM) | Là bảo hiểm **TNDS** của Pháp, không phải vật chất xe; có lỗi dữ liệu đã được ghi nhận ở một phần hợp đồng |
-| C – cấp đơn | **Porto Seguro Safe Driver Prediction** (Kaggle 2017): 595.212 dòng huấn luyện, khoảng 59 cột đã ẩn danh, nhãn "có nộp claim hay không" | Phân loại khả năng phát sinh claim | Đặc trưng đã ẩn danh nên khó giải thích nghiệp vụ |
-| D – đề xuất | **Zimnat Insurance Recommendation** (Zindi 2020): khoảng 40.000 khách có từ 2 sản phẩm trở lên | Đánh giá offline mô hình gợi ý sản phẩm | Bảo hiểm nhiều loại ở Zimbabwe, không riêng ô tô |
-| D | Không có bộ công khai cho luật gói, luật kiểm tra hợp đồng, luật số tiền sơ bộ, ngưỡng ủy quyền | — | Tự xây danh mục, biểu phí giả định, bảng giá, bộ luật; kiểm chứng bằng Study 1 |
+| A | CarDD: 4.000 ảnh, 6 loại tổn thất | Phát hiện tổn thất | Phải xin phép PIC Lab |
+| A | VehiDE: 13.945 ảnh, 8 loại tổn thất | Phát hiện tổn thất, bối cảnh Việt Nam | Kiểm tra giấy phép |
+| B | Biển số Việt Nam (Roboflow); MC-OCR 2021 | Đọc biển số, đọc báo giá | Kiểm tra giấy phép |
+| C – gian lận | Vehicle Claim Fraud Detection (Kaggle): 15.420 hồ sơ, khoảng 6% gian lận | Điểm gian lận | Không phải dữ liệu Việt Nam |
+| C – cấp đơn | freMTPL2freq (OpenML): 678.013 hợp đồng | Tần suất claim (GLM so với GBM) | TNDS của Pháp, có lỗi dữ liệu đã được ghi nhận |
+| C – cấp đơn | Porto Seguro (Kaggle): 595.212 dòng | Khả năng phát sinh claim | Đặc trưng đã ẩn danh |
+| D | Zimnat (Zindi): khoảng 40.000 khách | Đối chứng cho mô hình gợi ý | Nhiều loại bảo hiểm, ở Zimbabwe |
+| D | Không có bộ công khai cho luật | — | Tự xây, kiểm chứng ở Study 1 |
 
-### 5. Expected Results
+### 5. Kết quả dự kiến (bảng sản phẩm trong báo cáo)
 
-- Prototype gồm:
-  - App mô phỏng: luồng mua M1–M7, luồng bồi thường B1–B6 và vòng bổ sung hồ sơ.
-  - Dashboard cho người thẩm định, giám định viên và người có thẩm quyền.
-- 4 module phục vụ cả hai luồng, cùng **kho dữ liệu hợp đồng và ảnh mốc** làm cầu nối.
-- Bộ luật có tài liệu mô tả: nhận bảo hiểm, đề xuất quyền lợi/gói và mức khấu trừ, kiểm tra hợp đồng, số tiền sơ bộ, ngưỡng ủy quyền.
-- Mô hình rủi ro cấp đơn và mô hình gian lận kèm báo cáo đánh giá.
-- Bộ dữ liệu: ảnh gán nhãn bổ sung; hợp đồng, hồ sơ và lịch sử giao dịch giả lập.
-- Mã nguồn trên GitHub.
+| Sản phẩm | Tiêu chí đo | Loại |
+|---|---|---|
+| Báo cáo đề cương (6 chương, tiếng Việt, IEEE) | Đủ mục theo khung; số tài liệu tham khảo tối thiểu (cần điền) | Bắt buộc |
+| Slide 10–12 trang | Đủ 12 nội dung | Bắt buộc |
+| Bảng so sánh tài liệu (BẢNG III) | Ít nhất 3 khoảng trống có căn cứ | Bắt buộc |
+| Biên bản Study 1 | 2–3 chuyên gia | Bắt buộc |
+| Thiết kế giải pháp (Hình 1, Hình 2, đặc tả dữ liệu) | 13 bước xử lý có module và người xử lý rõ ràng | Bắt buộc |
+| Bộ luật D v0 | Ít nhất 1 kịch bản cho mỗi kết quả của M7 và B6 | Bắt buộc |
+| PoC module A, B, C | Chỉ số ở bảng đánh giá RQ3 | Tùy chọn |
+| Kịch bản Study 3 | Có nhóm đối chứng, đo SUS | Tùy chọn |
 
-### 6. Evaluation Plan
+### 6. Kế hoạch đánh giá
 
-| Câu hỏi / module | Chỉ số đo | Dữ liệu | So với |
-|---|---|---|---|
-| RQ1 | Bảng so sánh theo tiêu chí | Tài liệu | — |
-| RQ2 | Chức năng chạy đúng; kiểm thử đầu-cuối **M1–M7 và B1–B6** theo kịch bản ở bảng 1.1, có ít nhất 1 kịch bản cho mỗi kết quả của M7 và B6, và 1 kịch bản có vòng bổ sung hồ sơ | Dữ liệu giả lập | — |
-| RQ3a – A (M5) | Độ chính xác phân loại góc chụp và chất lượng ảnh; khả năng phát hiện tổn thất có sẵn | Ảnh tự thu, VehiDE | Kiểm tra thủ công |
-| RQ3a – B (M3) | Độ chính xác theo từng trường của giấy đăng ký; **tỷ lệ khách phải sửa** khi xác nhận | Giấy tờ mẫu, Study 3 | Nhập tay |
-| RQ3a – C (M6) | ROC-AUC / Gini (Porto Seguro); Poisson deviance và độ hiệu chỉnh (freMTPL2); **tỷ lệ hồ sơ đủ dữ liệu để chấm** | Bộ công khai, dữ liệu giả lập | GLM so với GBM |
-| RQ3a – D (M7) | Tỷ lệ gói và mức khấu trừ đề xuất khớp với lựa chọn của chuyên gia; Hit@k (Zimnat, nếu làm học máy); điểm phù hợp; thời gian hoàn tất mua; SUS | Study 1, Study 3, Zimnat | Không có đề xuất (khách tự chọn) |
-| RQ3a – D (M7, quyết định nhận) | Mức khớp với quyết định của người thẩm định (Cohen's kappa) | Hồ sơ giả lập | Thẩm định thủ công |
-| RQ3b – B3 | Tỷ lệ phát hiện đúng hồ sơ ngoài hiệu lực hoặc ngoài phạm vi | Hồ sơ giả lập | Kiểm tra thủ công |
-| RQ3b – A, B, C (B4–B5) | mAP, CER và độ chính xác theo trường, Precision/Recall/F1/PR-AUC | CarDD/VehiDE, MC-OCR, Kaggle, giả lập | Như phương án không đề xuất gói |
-| RQ3b – D (B6) | Mức khớp quyết định với giám định viên; **MAE số tiền sơ bộ**, tách theo từng thành phần; tỷ lệ hồ sơ "rõ và dưới ngưỡng"; số vòng bổ sung trung bình; thời gian từ thông báo sự cố đến quyết định | Hồ sơ giả lập đã được chuyên gia chấm | Xử lý thủ công hoặc chỉ dùng luật |
-| Công bằng | So sánh kết quả đề xuất và điểm rủi ro giữa các nhóm khách; xác nhận không dùng thuộc tính nhạy cảm | Dữ liệu giả lập | — |
+- **6.1 (RQ1):** mức đầy đủ của tổng quan: số nghiên cứu theo nhánh và khâu, mức bao phủ các tiêu chí của BẢNG III, mỗi khoảng trống có ít nhất 2 nghiên cứu làm căn cứ.
+- **6.2 (RQ2):** kiểm thử theo kịch bản trên sơ đồ và bộ luật D:
+  - Mỗi kết quả của M7 và B6 có ít nhất 1 kịch bản, thêm 1 kịch bản có vòng B7.
+  - Kịch bản xây từ bảng rủi ro ở mục 1.1.
+  - Trong 2 sprint, kiểm thử bằng cách đi qua từng bước trên thiết kế (walkthrough), và trên PoC nếu có.
+- **6.3 (RQ3):** đo khả năng sử dụng bằng SUS [20]; đo mức khớp với chuyên gia bằng Cohen's kappa [21].
 
-**6.4 Threats to validity:** dữ liệu cấp đơn là của nước ngoài và thuộc loại bảo hiểm khác (TNDS); dùng nhiều dữ liệu giả lập; ngưỡng ủy quyền là giả định; số người tham gia ít; người thử không phải khách thật.
+| Module / bước | Chỉ số | Dữ liệu | So với | Trong 2 sprint? |
+|---|---|---|---|---|
+| A (M5, B4a) | Độ chính xác góc chụp và chất lượng ảnh; mAP@50, mAP@50-95, IoU | VehiDE, CarDD (nếu được phép), ảnh tự thu | Mask R-CNN; kiểm tra thủ công | Tùy chọn |
+| B (M3, B4b) | CER, WER, độ chính xác theo trường; tỷ lệ khách phải sửa | MC-OCR 2021, giấy tờ mẫu | Nhập tay | CER, độ chính xác: tùy chọn; tỷ lệ sửa: giai đoạn sau |
+| C – cấp đơn (M6) | ROC-AUC/Gini, Poisson deviance, độ hiệu chỉnh; tỷ lệ hồ sơ đủ dữ liệu | freMTPL2, Porto Seguro | GLM so với GBM | Tùy chọn |
+| C – gian lận (B5) | Precision, Recall, F1, PR-AUC, Precision@k | Kaggle Vehicle Claim Fraud | Hồi quy logistic | Tùy chọn |
+| D – cấp đơn (M7) | Tỷ lệ gói và mức khấu trừ khớp chuyên gia; Cohen's kappa so với người thẩm định | 10–20 hồ sơ giả lập được chuyên gia chấm | Khách tự chọn; thẩm định thủ công | Có |
+| D – bồi thường (B3, B6) | Tỷ lệ phát hiện đúng hồ sơ ngoài hiệu lực hoặc phạm vi; MAE số tiền sơ bộ theo thành phần; mức khớp phân luồng | 10–20 hồ sơ giả lập | Xử lý thủ công hoặc chỉ dùng luật | Có |
+| Toàn hệ thống | SUS; thời gian mua; số vòng B7; thời gian từ thông báo sự cố đến quyết định | Study 3 | Không có đề xuất | Giai đoạn sau |
+| Công bằng | So sánh kết quả giữa các nhóm khách; không dùng thuộc tính nhạy cảm | Dữ liệu giả lập | — | Kiểm tra trên thiết kế |
+
+**6.4 Các yếu tố ảnh hưởng tính hợp lệ:**
+- Dữ liệu cấp đơn là của nước ngoài và thuộc loại TNDS.
+- Dùng nhiều dữ liệu giả lập; ngưỡng ủy quyền là giả định.
+- Ít chuyên gia; người thử không phải khách thật.
+- Hai sprint giới hạn độ sâu của PoC.
+
+Với mỗi yếu tố, thêm cách giảm thiểu, ví dụ đối chiếu chéo với chuyên gia, phân tích độ nhạy theo ngưỡng.
 
 ---
 
-## Bước 5: Phân công
+## Bước 5: Phân công (theo BẢNG XI)
 
-| Người | Phụ trách viết |
+| Người | Phụ trách |
 |---|---|
-| **Ta Quang Minh (D, trưởng nhóm)** | 1.1–1.4, 2.5, 2.6, khung chung 3.1–3.2 (gồm các bước nền tảng: kiểm tra hợp đồng, vòng bổ sung, luồng phê duyệt), Chương 4, biên tập cuối |
-| **Nguyen Minh Chau (C)** | 2.4, phần C trong 3.1/3.3/6; **thêm mục 2.1** (sản phẩm, quy trình cấp đơn, phân cấp thẩm quyền) |
-| **Pham Duc Binh (A)** | 2.2, phần A trong 3.1/3.3/6; **thêm khung chung Chương 6** |
-| **An Ngoc Quang (B)** | 2.3, phần B trong 3.1/3.3/6; **thêm thiết kế Study 3 với người dùng** (gồm đo tỷ lệ khách phải sửa sau OCR) |
-| **Cả nhóm** | Trích dẫn qua Zotero Group; Phụ lục A (bảng phân công) |
+| **Tạ Quang Minh (D)** | 1.1–1.4; 2.5; 2.6; 3.2 và Hình 2; bộ luật D v0 và công thức số tiền sơ bộ; Chương 4; điều phối chung |
+| **Nguyễn Minh Châu (C)** | 2.1; 2.4; vai trò C trong 3.1; cột lý do C trong 3.3; PoC C (tùy chọn) |
+| **Phạm Đức Bình (A)** | 2.2; vai trò A trong 3.1; khung chung Chương 6; PoC A (tùy chọn) |
+| **An Ngọc Quang (B)** | 2.3; vai trò B trong 3.1; cột lý do B trong 3.3; tham gia Chương 4–6; PoC B (tùy chọn) |
+| **Cả nhóm** | 3.1–3.3; Chương 5; chuẩn hóa IEEE qua Zotero; đọc chéo; slide và tập dượt |
 
 ---
 
 ## Bước 6: Slide 10–12 trang
 
 1. Tên đề tài, thành viên.
-2. Bối cảnh: bảo hiểm ô tô bán qua ví, hai khâu mua và bồi thường.
+2. Bối cảnh: bảo hiểm ô tô bán qua ví điện tử, hai luồng.
 3. Vấn đề và rủi ro ở cả hai khâu.
-4. Khoảng trống nghiên cứu.
+4. Khoảng trống nghiên cứu (G1–G3).
 5. Mục tiêu và câu hỏi nghiên cứu.
 6. Phạm vi.
 7. Bảng so sánh tổng quan tài liệu.
-8. Phương pháp: Design Science và 3 nghiên cứu theo ABC.
-9. Quy trình nghiệp vụ (Fig. 1) và kiến trúc.
-10. Kế hoạch đánh giá.
-11. Gantt và rủi ro (nhấn mạnh thứ tự ưu tiên).
+8. Phương pháp: Design Science và 3 nghiên cứu theo khung ABC.
+9. Quy trình nghiệp vụ (Hình 1).
+10. Kiến trúc (Hình 2).
+11. Kế hoạch đánh giá, kế hoạch 2 sprint và rủi ro.
 12. Kết quả dự kiến, hỏi đáp.
 
 ---
 
-## Việc cần làm ngay
+## Việc cần làm trước hạn nộp 08/12
 
-1. **Hỏi giảng viên** xem phạm vi có underwriting có quá rộng không, trước khi đổi tên trong registry.
-2. Cập nhật tên đề tài nhóm và 4 đề tài cá nhân (đã có người phụ trách) vào registry.
-3. Gửi yêu cầu dùng CarDD; tải VehiDE, freMTPL2, Porto Seguro, Zimnat, Kaggle fraud.
-4. Dán khung đề mục mới vào Google Doc; chèn `Nhom5_Luong-nghiep-vu_Underwriting.png` làm Fig. 1.
-5. Chia từ khóa (gồm cả **[UW]** và **[MỚI]**) để bắt đầu tổng quan tài liệu vòng 1.
-6. Chuẩn bị câu hỏi Study 1 về **ngưỡng "dưới ngưỡng"**, **phân cấp ủy quyền** và **cách tính số tiền sơ bộ**: ba điểm mới mà sơ đồ đưa vào nhưng chưa có số liệu.
+1. **Xác nhận** ngày 08/12 là hạn nộp bản v1.0 hay v2.0. Nếu là v1.0, lập kế hoạch sửa sang v2.0 sau buổi thuyết trình.
+2. **Sửa 15 lỗi** ở mục "Lỗi cần sửa trong báo cáo". Ưu tiên lỗi 1–4 (sai nội dung) và lỗi 14 (chữ mẫu template).
+3. **Ghép mục 3.2 mới** và Hình 2 vào báo cáo chính.
+4. **Điền các dòng B, C, D** vào BẢNG III; chốt G1–G3; sửa đoạn 4 của mục 1.1 cho khớp.
+5. **Viết đoạn tổng quan** cho 2.1, 2.4, 2.5 (hiện mới có dàn ý).
+6. **Điền vai trò** B, C, D ở 3.1 và cột lý do lựa chọn ở 3.3.
+7. **Chèn lại tài liệu tham khảo** qua Zotero Group; bổ sung thông tin cho [6], [9], [10]; kiểm tra [5].
+8. **Hoàn thiện slide và tập dượt** (Mốc 4: 07/12).
 
 ---
 
@@ -516,283 +565,245 @@ Nếu chậm tiến độ, ưu tiên **luồng bồi thường hoàn chỉnh** (
 
 ## 1. Tách tên đề tài thành các thành phần
 
-Tên đề tài *AI-Driven Motor Insurance **Underwriting**, Claim Verification and Fraud Detection on an E-Wallet Platform* có 6 cam kết. Hệ thống phải trả lời **5 câu hỏi** ở hai khâu:
+Tên đăng ký *AI-Driven Motor Insurance **Underwriting**, Claim Verification and Fraud Detection on an E-Wallet Platform* có 6 cam kết. Hệ thống phải trả lời **5 câu hỏi**:
 
-**Khâu cấp đơn (Underwriting):**
-1. **Có nên nhận bảo hiểm chiếc xe này, và rủi ro ra sao?** B (điều kiện cơ bản, M3), A (tổn thất có sẵn, M5), C (điểm rủi ro nếu đủ dữ liệu, M6), D (quyết định, M7).
-2. **Quyền lợi/gói và mức khấu trừ nào phù hợp, phí bao nhiêu?** Do D trả lời, dựa trên nhu cầu khách ở M1 và rủi ro từ C.
+**Khâu cấp đơn:**
+1. **Có nên nhận bảo hiểm chiếc xe này, rủi ro ra sao?** B (M3), A (M5), C (M6, nếu đủ dữ liệu), D (M7).
+2. **Quyền lợi/gói và mức khấu trừ nào phù hợp, phí bao nhiêu?** D (M7), dựa trên nhu cầu ở M1 và rủi ro từ C.
 
 **Khâu bồi thường:**
-3. **Hồ sơ có thật, đúng và thuộc phạm vi không?** Claim Verification: bước Kiểm tra hợp đồng (B3), cùng A và B (B4).
-4. **Có dấu hiệu gian lận không?** Fraud Detection: C (B5), có thêm tín hiệu từ A và B.
-5. **Bồi thường sơ bộ bao nhiêu, ai được duyệt?** D (B6) và luồng phê duyệt theo thẩm quyền.
+3. **Hồ sơ có thật, đúng và thuộc phạm vi không?** B3 (D), B4a (A), B4b (B).
+4. **Có dấu hiệu gian lận không?** C (B5), dùng thêm tín hiệu từ A và B.
+5. **Bồi thường sơ bộ bao nhiêu, ai được duyệt?** D (B6) và luồng phê duyệt.
 
 ```text
 LUỒNG MUA:
  M1 Nhu cầu + đồng ý ─► M2 Giấy đăng ký ─► M3 [B] OCR → khách xác nhận ─► M4 Ảnh 4–8 góc ─► M5 [A] Giám định xe
-   ─► M6 [C] Rủi ro (nếu đủ dữ liệu) ─► M7 [D] Điều kiện + gói + khấu trừ + phí
+   ─► M6 [C] Rủi ro (nếu đủ dữ liệu) ─► M7 [D] Điều kiện + gói + khấu trừ + phí ◄──► M8 Lưu cùng hợp đồng
          ├─ Đủ điều kiện ─► khách xác nhận điều khoản/loại trừ/khấu trừ ─► thanh toán ─► cấp hợp đồng
          ├─ Cần thẩm định ─► người thẩm định
          └─ Đề xuất không nhận ─► trình người có thẩm quyền
                                    │
-             Dữ liệu hợp đồng & ảnh mốc (+ thời điểm chụp, lịch sử giao dịch)  ◄── cầu nối hai luồng
+        Dữ liệu hợp đồng & ảnh mốc (+ thời điểm chụp, lịch sử giao dịch) ◄── cầu nối hai luồng
                                    │                          │
 LUỒNG BỒI THƯỜNG:                  ▼                          ▼
  B1 Thông báo sự cố ─► B2 Tải hồ sơ ─► B3 Kiểm tra hợp đồng ─┬► B4a [A] So với ảnh mốc ─┬► B5 [C] Điểm gian lận ─► B6 [D] Số tiền sơ bộ
-                                         ▲                     └► B4b [B] Chứng từ, báo giá┘                          │
-                                         └──────── ↺ Bổ sung hồ sơ / Kết quả giám định ◄───────────────────────────────┤
-         ├─ Hồ sơ rõ và dưới ngưỡng ─► duyệt theo ủy quyền ─► thanh toán                                            ◄─┤
-         ├─ Thiếu thông tin / rủi ro / cần hiện trường ─► giám định viên bổ sung, khảo sát, xác minh ─► ↺            ◄─┤
-         └─ Có căn cứ loại trừ ─► trình người có thẩm quyền xét từ chối, thông báo lý do                            ◄─┘
+                                         ▲                     └► B4b [B] Chứng từ, báo giá┘                          ▲
+                                         └── B7: hồ sơ/ảnh bổ sung (chạy lại A, B, C)     B7: kết quả giám định ─────┘
+         B6 ├─ Hồ sơ rõ và dưới ngưỡng ─► duyệt theo ủy quyền ─► thanh toán
+            ├─ Thiếu thông tin / rủi ro / cần hiện trường ─► giám định viên bổ sung, khảo sát, xác minh ─► B7
+            └─ Có căn cứ loại trừ ─► trình người có thẩm quyền xét từ chối, thông báo lý do
 ```
 
-**Điểm then chốt:** hai luồng **nối với nhau** qua dữ liệu hợp đồng và ảnh mốc. Đây là lý do nên ghép underwriting và bồi thường trong cùng một đề tài.
+**Điểm then chốt:** hai luồng **nối với nhau** qua dữ liệu hợp đồng và ảnh mốc. Đây là căn cứ cho khoảng trống G1.
 
 ---
 
 ## 2. Chi tiết từng nhánh
 
-### Nhánh A: Giám định xe / Đánh giá tổn thất (Computer Vision) – Pham Duc Binh
+### Nhánh A: Giám định xe / Đánh giá tổn thất – Phạm Đức Bình
 
 | | **Khâu cấp đơn (M5)** | **Khâu bồi thường (B4a)** |
 |---|---|---|
-| **Câu hỏi** | Ảnh có đạt chất lượng không? Xe có hư hỏng, tổn thất sẵn không? | Xe hỏng gì, mức độ ra sao, có phải tổn thất mới so với ảnh mốc không? |
-| **Đầu vào** | 4–8 ảnh các góc (M4) | Ảnh tổn thất (B2); ảnh mốc và thời điểm chụp (dữ liệu hợp đồng) |
-| **Đầu ra** | Cờ chất lượng ảnh; danh sách hư hỏng có sẵn; **ảnh mốc** (lưu cùng hợp đồng) | Danh sách bộ phận, loại tổn thất, mức độ; đánh dấu **mới** hay **có sẵn** |
-| **Phục vụ tên đề tài** | *Underwriting*: thay giám định xe trực tiếp trước khi cấp đơn | *Claim Verification*: xác minh tổn thất. *Fraud Detection*: tổn thất có từ trước |
-| **Chuyển cho** | C (tình trạng xe); D (ghi loại trừ tổn thất có sẵn, hoặc chuyển thẩm định) | C (cờ bất thường); D (tổn thất hợp lệ) |
+| **Câu hỏi** | Ảnh có đạt chất lượng, đủ góc không? Xe có tổn thất sẵn không? | Xe hỏng gì, mức độ ra sao, tổn thất là mới hay đã có sẵn? |
+| **Đầu vào** | 4–8 ảnh các góc (kèm ảnh đồng hồ công-tơ-mét và số khung) | Ảnh tổn thất (B2); ảnh mốc và thời điểm chụp |
+| **Đầu ra** | Cờ chất lượng ảnh; danh sách tổn thất có sẵn (ghi thành loại trừ); ảnh mốc | `[{bộ phận, loại tổn thất, mức độ, cờ tổn thất có sẵn}]` |
+| **Phục vụ tên đề tài** | *Underwriting*: thay giám định trực tiếp | *Claim Verification*; *Fraud Detection* (tổn thất có từ trước) |
+| **Chuyển cho** | C, D, kho hợp đồng | C, D |
 
-### Nhánh B: Giấy tờ (OCR / Document AI) – An Ngoc Quang
+### Nhánh B: Giấy tờ (OCR / Document AI) – An Ngọc Quang
 
 | | **Khâu cấp đơn (M3)** | **Khâu bồi thường (B4b)** |
 |---|---|---|
-| **Câu hỏi** | Thông tin xe đọc được có khớp thông tin khách nhập ở M1 không? Xe có đạt điều kiện cơ bản không? | Chứng từ có hợp lệ và khớp hợp đồng, khớp mô tả sự cố không? |
-| **Đầu vào** | Ảnh giấy đăng ký xe (M2); thông tin khách nhập (M1) | Biên bản, báo giá sửa chữa, các chứng từ khác (B2) |
-| **Đầu ra** | Thông tin xe đã đối chiếu (biển số, số khung, hãng, đời, năm sản xuất); cờ điều kiện cơ bản; **trường đã được khách xác nhận hoặc sửa** | Các trường trích xuất; kết quả đối chiếu; **hạng mục và đơn giá trong báo giá** |
-| **Phục vụ tên đề tài** | *Underwriting*: thông tin xe chính xác để xét điều kiện và tính phí; ngăn khai sai | *Claim Verification* (cốt lõi). *Fraud Detection*: chứng từ không khớp, báo giá bất thường |
-| **Chuyển cho** | C (đặc trưng xe); D (điều kiện nhận) | C (cờ không khớp); D (hạng mục báo giá để tính tổn thất hợp lệ) |
+| **Câu hỏi** | Thông tin xe đọc được có khớp thông tin khách khai không? Xe đạt điều kiện cơ bản không? | Biên bản, báo giá có khớp hợp đồng và mô tả sự cố không? |
+| **Đầu vào** | Ảnh giấy đăng ký (M2); thông tin khách khai (M1) | Biên bản, báo giá, chứng từ (B2) |
+| **Đầu ra** | Biển số, số khung, số máy, nhãn hiệu, loại xe, năm sản xuất kèm độ tin cậy; cờ điều kiện cơ bản; trường khách đã sửa | Trường trích xuất; trạng thái khớp, không khớp, cần kiểm tra thủ công; hạng mục và đơn giá báo giá |
+| **Phục vụ tên đề tài** | *Underwriting*: dữ liệu xe chính xác, ngăn khai sai | *Claim Verification* (cốt lõi); *Fraud Detection* (chứng từ không khớp) |
+| **Chuyển cho** | C, D | C, D |
+| **Ranh giới** | B **không** tự quyết định chấp nhận hồ sơ (mục 2.3) | Đánh giá gian lận thuộc C; quyền lợi, loại trừ, số tiền thuộc D |
 
-### Nhánh C: Chấm điểm rủi ro (Machine Learning) – Nguyen Minh Chau
+### Nhánh C: Chấm điểm rủi ro – Nguyễn Minh Châu
 
 | | **Khâu cấp đơn (M6)** | **Khâu bồi thường (B5)** |
 |---|---|---|
-| **Câu hỏi** | Xe và khách có khả năng phát sinh claim cao không? (**chỉ khi đủ dữ liệu**) | Hồ sơ có rủi ro gian lận cao không? |
-| **Đầu vào** | Đặc trưng xe (B), tình trạng xe (A), nhu cầu khách (M1), lịch sử claim và giao dịch (nếu có và khách đã đồng ý) | Kết quả A và B; thời gian, địa điểm sự cố (B1); lịch sử claim và **lịch sử giao dịch**; dữ liệu ẩn trong ảnh |
-| **Đầu ra** | **Điểm rủi ro cấp đơn** kèm lý do, hoặc **cờ "không đủ dữ liệu"** | **Điểm gian lận** kèm lý do (bất thường, trùng lặp, không phù hợp…) |
-| **Phục vụ tên đề tài** | *Underwriting*: cơ sở định lượng cho quyết định nhận và đề xuất gói | *Fraud Detection* (cốt lõi) |
+| **Câu hỏi** | Xe và khách có khả năng phát sinh claim cao không? (chỉ khi đủ dữ liệu) | Hồ sơ có rủi ro gian lận cao không? |
+| **Đầu vào** | Đặc trưng xe (B), tình trạng xe (A), nhu cầu (M1), lịch sử claim và giao dịch khi khách đã đồng ý | Kết quả A, B; thời gian, địa điểm sự cố; lịch sử bồi thường và giao dịch; dữ liệu ẩn trong ảnh |
+| **Đầu ra** | Điểm rủi ro kèm lý do, **hoặc** cờ "không đủ dữ liệu" | Điểm gian lận kèm lý do |
+| **Phục vụ tên đề tài** | *Underwriting* | *Fraud Detection* (cốt lõi) |
 | **Chuyển cho** | D | D |
 
-### Nhánh D: Quyết định (Rules / luật + gợi ý) – Ta Quang Minh
+### Nhánh D: Quyết định (luật + gợi ý) – Tạ Quang Minh
 
-| | **Khâu cấp đơn (M7)** | **Khâu bồi thường (B3 luật + B6)** |
+| | **Khâu cấp đơn (M7)** | **Khâu bồi thường (B3, B6)** |
 |---|---|---|
-| **Câu hỏi** | Nhận bảo hiểm không? Quyền lợi/gói và mức khấu trừ nào phù hợp? Phí bao nhiêu? | Hồ sơ còn hiệu lực, thuộc phạm vi không? Tổn thất hợp lệ bao nhiêu, số tiền sơ bộ bao nhiêu, hồ sơ thuộc nhánh xử lý nào? |
-| **Đầu vào** | Kết quả B, A; điểm rủi ro hoặc cờ không đủ dữ liệu (C); nhu cầu khách (M1); danh mục quyền lợi/gói, mức khấu trừ, biểu phí | Dữ liệu hợp đồng (điều khoản, loại trừ, khấu trừ, giới hạn trách nhiệm); kết quả A, B, C; lịch sử giao dịch (phần đã thanh toán); bảng giá; kết quả giám định (nếu có) |
-| **Đầu ra** | Quyết định 3 mức; **gói và mức khấu trừ đề xuất kèm lý do**; phí theo biểu phí; luật đã kích hoạt | Kết quả kiểm tra hợp đồng (B3); **số tiền sơ bộ và 4 thành phần**; quyết định 3 mức; luật đã kích hoạt |
-| **Phục vụ tên đề tài** | *Underwriting* (cốt lõi) | *Claim Verification* (áp điều kiện hợp đồng); *Fraud Detection* (báo giá nâng khống, bồi thường trùng) |
+| **Câu hỏi** | Nhận không? Gói và mức khấu trừ nào? Phí bao nhiêu? | Còn hiệu lực, thuộc phạm vi không? Số tiền sơ bộ bao nhiêu, đi nhánh xử lý nào? |
+| **Đầu vào** | Kết quả A, B, C; nhu cầu khách; danh mục gói, mức khấu trừ, biểu phí | Dữ liệu hợp đồng; kết quả A, B, C; lịch sử giao dịch; bảng giá; kết quả giám định (qua B7) |
+| **Đầu ra** | 1 trong 3 kết quả; gói và mức khấu trừ kèm lý do; phí; luật đã kích hoạt | Kết quả B3; số tiền sơ bộ và 4 thành phần; 1 trong 3 kết quả; luật đã kích hoạt (ghi vào nhật ký quyết định) |
+| **Phục vụ tên đề tài** | *Underwriting* (cốt lõi) | *Claim Verification*; *Fraud Detection* (báo giá nâng khống, bồi thường trùng) |
 
-**Vì sao đề xuất gói dùng luật kết hợp rủi ro, thay vì chỉ dùng học máy:**
-1. Mỗi khách chỉ mua rất ít gói, nên dữ liệu lịch sử mua quá thưa cho các phương pháp gợi ý kiểu collaborative filtering.
-2. Gợi ý phải **giải thích được**, vì đây là tư vấn sản phẩm tài chính và khách phải xác nhận điều khoản trước khi thanh toán.
-3. Kiến thức sản phẩm nằm ở chuyên gia, nên **hệ gợi ý dựa trên tri thức** là lựa chọn tự nhiên.
-4. C có thể không chạy được khi thiếu dữ liệu, nên D vẫn phải ra quyết định được chỉ bằng luật.
+**Vì sao D dùng luật mà không chỉ dùng học máy** (mục 2.5 của báo cáo):
+1. Dữ liệu lịch sử mua bảo hiểm rất thưa.
+2. Đề xuất sản phẩm tài chính phải giải thích được.
+3. D vẫn phải ra quyết định khi C trả cờ "không đủ dữ liệu".
 
-Mô hình gợi ý bằng học máy (thử trên Zimnat) chỉ dùng để **so sánh**.
+Nếu bị hỏi "AI nằm ở đâu trong D": hệ luật và hệ gợi ý dựa trên tri thức thuộc **AI biểu tượng**. D là hệ lai, dùng điểm rủi ro do học máy tạo ra.
 
-**Phân tầng quyết định (theo sơ đồ):**
+**Phân tầng quyết định** (điều kiện là gợi ý, chốt ở Study 1):
 
-| Khâu | Kết quả | Điều kiện (gợi ý, chốt ở Study 1) | Ai xử lý |
+| Khâu | Kết quả | Điều kiện | Ai xử lý |
 |---|---|---|---|
-| Cấp đơn | **Đủ điều kiện** | Đạt điều kiện nhận; ảnh đạt; thông tin đã xác nhận; rủi ro thấp hoặc không đủ dữ liệu nhưng không có cờ xấu | Khách xác nhận điều khoản, loại trừ, mức khấu trừ → thanh toán → cấp hợp đồng |
-| Cấp đơn | **Cần thẩm định** | Rủi ro cao, có tổn thất sẵn đáng kể, thông tin cần kiểm tra thêm | **Người thẩm định** |
-| Cấp đơn | **Đề xuất không nhận** | Không đạt điều kiện nhận bảo hiểm | **Người có thẩm quyền** phê duyệt |
-| Bồi thường | **Hồ sơ rõ và dưới ngưỡng** | Hợp đồng hiệu lực, thuộc phạm vi, chứng từ khớp, điểm gian lận thấp, số tiền sơ bộ dưới ngưỡng ủy quyền | **Duyệt theo ủy quyền** → thanh toán theo quy định |
-| Bồi thường | **Thiếu thông tin / rủi ro / cần hiện trường** | Thiếu chứng từ, điểm gian lận trung bình hoặc cao, tổn thất cần xem trực tiếp, số tiền trên ngưỡng | **Giám định viên** bổ sung, khảo sát, xác minh → vòng ↺ |
-| Bồi thường | **Có căn cứ loại trừ** | Ngoài hiệu lực, ngoài phạm vi, vi phạm điều khoản loại trừ | **Người có thẩm quyền** xét từ chối, thông báo lý do |
-
-**Nếu giảng viên hỏi "AI nằm ở đâu trong nhánh D?":** hệ chuyên gia và hệ gợi ý dựa trên tri thức thuộc nhánh AI biểu tượng (symbolic AI). D là hệ lai, dùng điểm rủi ro từ học máy, đồng thời đảm bảo quyết định minh bạch, kiểm toán được, và luôn để quyết định bất lợi cho người có thẩm quyền.
+| Cấp đơn | Đủ điều kiện | Đạt điều kiện nhận; ảnh đạt; thông tin đã xác nhận; rủi ro thấp, hoặc không đủ dữ liệu nhưng không có cờ xấu | Khách xác nhận → thanh toán → cấp hợp đồng |
+| Cấp đơn | Cần thẩm định | Rủi ro cao; tổn thất có sẵn đáng kể; thông tin cần kiểm tra | Người thẩm định |
+| Cấp đơn | Đề xuất không nhận | Không đạt điều kiện nhận | Người có thẩm quyền |
+| Bồi thường | Rõ và dưới ngưỡng | Hiệu lực; trong phạm vi; chứng từ khớp; điểm gian lận thấp; số tiền dưới ngưỡng | Duyệt theo ủy quyền → thanh toán |
+| Bồi thường | Thiếu thông tin / rủi ro / cần hiện trường | Thiếu chứng từ; điểm trung bình hoặc cao; cần xem trực tiếp; trên ngưỡng | Giám định viên → B7 |
+| Bồi thường | Có căn cứ loại trừ | Ngoài hiệu lực; ngoài phạm vi; vi phạm điều khoản loại trừ | Người có thẩm quyền, thông báo lý do |
 
 ---
 
-## 3. Ví dụ: một hợp đồng đi qua hai luồng
-
-Đây là tình huống minh họa, không phải dữ liệu thật.
+## 3. Ví dụ: một hợp đồng đi qua hai luồng (minh họa, không phải dữ liệu thật)
 
 **Lúc mua:**
-- **M1:** khách nhập nhu cầu (thường đỗ ngoài trời, khu vực hay ngập, muốn sửa ở gara chính hãng) và **đồng ý xử lý dữ liệu**.
-- **M2–M3 (B):** đọc giấy đăng ký, đối chiếu với thông tin đã nhập, xe đạt điều kiện cơ bản. Khách **xác nhận**, sửa 1 trường đọc sai.
-- **M4–M5 (A):** đủ 6 góc, ảnh đạt; phát hiện **vết xước nhẹ ở cửa sau phải** → ghi nhận tổn thất có sẵn, lưu **ảnh mốc kèm thời điểm chụp**.
-- **M6 (C):** khách mới, **không đủ dữ liệu** để chấm điểm → trả cờ "không đủ dữ liệu".
-- **M7 (D):** đủ điều kiện. Đề xuất quyền lợi gồm **không khấu hao phụ tùng thay mới, sửa ở gara chính hãng, thủy kích**, đề xuất **mức khấu trừ** phù hợp, tính phí theo biểu phí, kèm lý do từng điều khoản. Vết xước ở cửa sau phải được ghi là loại trừ.
-- Khách xem và xác nhận điều khoản, loại trừ, mức khấu trừ → thanh toán bằng ví → **cấp hợp đồng**.
+- **M1:** khách khai đỗ ngoài trời ở vùng hay ngập, muốn sửa ở gara chính hãng; đồng ý xử lý dữ liệu.
+- **M2–M3 (B):** đọc giấy đăng ký; khách xác nhận và sửa 1 trường đọc sai.
+- **M4–M5 (A):** đủ 6 góc; phát hiện **vết xước ở cửa sau phải** → ghi là tổn thất có sẵn.
+- **M6 (C):** khách mới → cờ "không đủ dữ liệu".
+- **M7 (D):** đủ điều kiện. Đề xuất các điều khoản không khấu hao phụ tùng, gara chính hãng, thủy kích, kèm mức khấu trừ, lý do từng điều khoản và phí theo biểu phí. Vết xước được ghi là loại trừ.
+- **M8:** lưu hợp đồng và ảnh mốc kèm thời điểm chụp (chỉ ghi một lần). Khách xác nhận → thanh toán bằng ví → cấp hợp đồng.
 
-**Bốn tháng sau khi bồi thường:**
-- **B1–B2:** khách thông báo sự cố (thời gian, địa điểm, mô tả va chạm), tải ảnh tổn thất và báo giá sửa chữa, **chưa có biên bản**.
-- **B3:** hợp đồng còn hiệu lực; đèn pha và cửa sau đều thuộc phạm vi quyền lợi.
-- **B4a (A), chạy song song với B4b:** đèn pha vỡ là tổn thất **mới**; vết ở cửa sau phải **trùng tổn thất có sẵn** trong ảnh mốc.
-- **B4b (B):** báo giá có 2 hạng mục, đơn giá trong khung tham chiếu; thiếu biên bản.
-- **B5 (C):** điểm gian lận ở mức trung bình (có hạng mục trùng tổn thất có sẵn, thiếu chứng từ).
-- **B6 (D):** tổn thất hợp lệ **chỉ gồm đèn pha** (cửa sau bị loại vì trùng tổn thất có sẵn), không trừ khấu hao theo điều khoản đã mua, trừ mức khấu trừ, chưa có phần đã thanh toán. Hồ sơ thiếu biên bản và có điểm trung bình → **"Thiếu thông tin / rủi ro"**.
-- **Vòng ↺:** giám định viên yêu cầu bổ sung biên bản và ảnh cận cảnh đèn pha; kết quả giám định quay về B3 và B6.
-- **B6 lần 2:** hồ sơ rõ, số tiền dưới ngưỡng → **duyệt theo ủy quyền** → thanh toán. Thông báo cho khách ghi rõ lý do hạng mục cửa sau không được bồi thường.
-
-Ví dụ này cho thấy **giá trị của việc nối hai luồng**: không có ảnh mốc kèm thời điểm chụp thì hạng mục cửa sau rất khó bị loại có căn cứ.
+**Bốn tháng sau, khi bồi thường:**
+- **B1–B2:** khách báo va chạm, tải ảnh và báo giá, **chưa có biên bản**.
+- **B3 (D):** hợp đồng còn hiệu lực; đèn pha và cửa sau thuộc phạm vi.
+- **B4a (A), chạy song song B4b:** đèn pha vỡ là tổn thất **mới**; vết ở cửa sau **trùng ảnh mốc**.
+- **B4b (B):** báo giá 2 hạng mục, đơn giá trong khung tham chiếu; thiếu biên bản → "cần kiểm tra".
+- **B5 (C):** điểm gian lận trung bình.
+- **B6 (D):** tổn thất hợp lệ chỉ gồm đèn pha; không trừ khấu hao theo điều khoản đã mua; trừ mức khấu trừ; chưa có phần đã thanh toán. Kết quả → **"Thiếu thông tin / rủi ro"**.
+- **B7:**
+  - Khách bổ sung biên bản và ảnh cận cảnh → quay lại **B3**, chạy lại A, B, C.
+  - Giám định viên gửi kết quả xác minh → đi **thẳng vào B6**.
+- **B6 lần 2:** hồ sơ rõ, dưới ngưỡng → **duyệt theo ủy quyền** → thanh toán. Thông báo cho khách lý do hạng mục cửa sau không được bồi thường.
 
 ---
 
-## 4. Ma trận: nhánh nào đáp ứng phần nào của tên đề tài
+## 4. Ma trận nhánh × tên đề tài
 
 ● đáp ứng chính, ○ đáp ứng phụ
 
-| | AI-Driven | Motor Insurance | **Underwriting** | Claim Verification | Fraud Detection | E-Wallet Platform |
+| | AI-Driven | Motor Insurance | Underwriting | Claim Verification | Fraud Detection | E-Wallet Platform |
 |---|---|---|---|---|---|---|
-| **A** | ● Computer vision | ● Xe, tổn thất | ● Giám định từ xa, ảnh mốc | ● So với ảnh mốc | ○ Tổn thất có sẵn | ● Ảnh khách tự chụp |
-| **B** | ● OCR | ● Giấy tờ xe | ○ Đối chiếu, khách xác nhận | ● Chứng từ, báo giá | ○ Chứng từ không khớp | ○ Không có bản gốc, có eKYC |
-| **C** | ● Học máy | ○ | ● Rủi ro cấp đơn (nếu đủ dữ liệu) | ○ | ● Điểm gian lận | ● Lịch sử giao dịch ví |
-| **D** | ○ Luật + kết hợp học máy | ● Quy tắc sản phẩm | ● Điều kiện, gói, khấu trừ, phí | ● Kiểm tra hợp đồng, số tiền sơ bộ | ○ Báo giá nâng khống, bồi thường trùng | ● Mua, chi trả trên ví; phê duyệt theo thẩm quyền |
-
-Cột **Underwriting** có cả bốn nhánh đóng góp, nên việc thêm chữ *Underwriting* vào tên nhóm là hợp lý về mặt "khái quát hóa tối thiểu".
+| **A** | ● CV | ● Xe, tổn thất | ● Giám định từ xa, ảnh mốc | ● So với ảnh mốc | ○ Tổn thất có sẵn | ● Ảnh khách tự chụp |
+| **B** | ● OCR | ● Giấy tờ xe | ○ Đối chiếu, khách xác nhận | ● Chứng từ, báo giá | ○ Không khớp | ○ Không có bản gốc, có eKYC |
+| **C** | ● ML | ○ | ● Rủi ro cấp đơn | ○ | ● Điểm gian lận | ● Lịch sử giao dịch ví |
+| **D** | ○ Luật + kết hợp ML | ● Quy tắc sản phẩm | ● Điều kiện, gói, khấu trừ, phí | ● Kiểm tra hợp đồng, số tiền sơ bộ | ○ Nâng khống, trùng | ● Mua, chi trả trên ví; phê duyệt theo thẩm quyền |
 
 ---
 
-## 5. Dữ liệu trao đổi giữa các nhánh (API contract)
+## 5. Dữ liệu trao đổi giữa các thành phần (BẢNG VIII trong báo cáo)
 
-| Luồng | Bước | Từ → Đến | Dữ liệu |
-|---|---|---|---|
-| Mua | M1 | App → Nền tảng | `{nhu cầu, thông tin xe khai}`, `bản ghi đồng ý {phạm vi, thời điểm}` |
-| Mua | M3 | B → khách → C, D | `{biển số, số khung, hãng, đời, năm sản xuất}`, `cờ điều kiện cơ bản`, `[trường khách đã sửa]` |
-| Mua | M5 | A → C, D, Hợp đồng | `cờ chất lượng ảnh`, `[tổn thất có sẵn]`, `{mã ảnh mốc, thời điểm chụp}` |
-| Mua | M6 | C → D | `điểm rủi ro cấp đơn + [lý do]` hoặc `cờ không đủ dữ liệu` |
-| Mua | M7 | D → Hợp đồng / luồng phê duyệt | `kết quả {đủ điều kiện, cần thẩm định, đề xuất không nhận}`, `quyền lợi/gói`, `mức khấu trừ`, `phí`, `[loại trừ]`, `[luật đã kích hoạt]` |
-| Cầu nối | — | Hợp đồng → B3, B6 | `{thông tin hợp đồng, điều khoản/loại trừ, mức khấu trừ, giới hạn trách nhiệm, ảnh mốc + thời điểm chụp, lịch sử giao dịch}` |
-| Bồi thường | B1–B2 | App → Nền tảng | `{thời gian, địa điểm, mô tả sự cố}`, `[ảnh tổn thất]`, `[chứng từ]` |
-| Bồi thường | B3 | Nền tảng + D → A, B, D | `hiệu lực`, `{quyền lợi, loại trừ, mức khấu trừ áp dụng}` |
-| Bồi thường | B4a | A → C, D | `[{bộ phận, loại, mức độ, mới hay có sẵn}]` |
-| Bồi thường | B4b | B → C, D | `cờ không khớp`, `[hạng mục báo giá, đơn giá]` |
-| Bồi thường | B5 | C → D | `điểm gian lận + [lý do]` |
-| Bồi thường | B6 | D → luồng phê duyệt | `{tổn thất hợp lệ, giới hạn trách nhiệm, mức khấu trừ, phần đã thanh toán, số tiền sơ bộ}`, `kết quả {rõ và dưới ngưỡng, thiếu thông tin/rủi ro, có căn cứ loại trừ}`, `[luật đã kích hoạt]` |
-| Bồi thường | ↺ | Giám định viên → B3, B6 | `[hồ sơ bổ sung]`, `kết quả giám định` |
+| Bước | Từ → Đến | Dữ liệu |
+|---|---|---|
+| M1 | Ứng dụng → Bộ điều phối, dịch vụ đồng ý | `{nhu cầu, thông tin xe khai}`, `bản ghi đồng ý {phạm vi, thời điểm}` |
+| M3 | B → khách → C, D | `{biển số, số khung, số máy, nhãn hiệu, loại xe, năm sản xuất}` + độ tin cậy, `cờ điều kiện cơ bản`, `[trường khách đã sửa]` |
+| M5 | A → C, D, kho hợp đồng | `cờ chất lượng ảnh`, `[tổn thất có sẵn]`, `{mã ảnh mốc, thời điểm chụp}` |
+| M6 | C → D | `điểm rủi ro + [lý do]` hoặc `cờ không đủ dữ liệu` |
+| M7 | D → luồng phê duyệt, nhật ký quyết định | `kết quả`, `quyền lợi/gói`, `mức khấu trừ`, `phí`, `[loại trừ]`, `[luật đã kích hoạt]` |
+| M8 | Bộ điều phối → kho hợp đồng | `{hợp đồng, điều khoản/loại trừ, mức khấu trừ, ảnh mốc + thời điểm chụp}` (ghi một lần) |
+| Cầu nối | Kho hợp đồng → B3, B4a, B6 | `{hợp đồng, điều khoản/loại trừ, mức khấu trừ, giới hạn trách nhiệm, ảnh mốc + thời điểm chụp, lịch sử giao dịch}` |
+| B1–B2 | Ứng dụng → Bộ điều phối | `{thời gian, địa điểm, mô tả sự cố}`, `[ảnh tổn thất]`, `[chứng từ]` |
+| B3 | D → Bộ điều phối | `hiệu lực`, `{quyền lợi, loại trừ, mức khấu trừ áp dụng}` |
+| B4a | A → C, D | `[{bộ phận, loại, mức độ, cờ tổn thất có sẵn}]` |
+| B4b | B → C, D | `[trạng thái khớp]`, `[hạng mục báo giá, đơn giá]` |
+| B5 | C → D | `điểm gian lận + [lý do]` |
+| B6 | D → luồng phê duyệt, nhật ký quyết định | `{tổn thất hợp lệ, giới hạn trách nhiệm, mức khấu trừ, phần đã thanh toán, số tiền sơ bộ}`, `kết quả`, `[luật đã kích hoạt]` |
+| B7 | Ứng dụng → B3 / giám định viên → B6 | `[hồ sơ, ảnh bổ sung]` → B3; `kết quả giám định` → B6 |
+
+Báo cáo đã nhắc: chốt đặc tả này ngay đầu Sprint 2, vì cả bốn nhánh phụ thuộc vào nó.
 
 ---
 
-## 6. Đóng góp riêng của từng nhánh (giả thuyết, cần kiểm chứng)
+## 6. Đóng góp riêng của từng nhánh (giả thuyết, gắn với G1–G3)
 
-- **A:** một mô hình phục vụ **hai mục đích**: giám định từ xa lúc mua và đánh giá tổn thất lúc bồi thường; so sánh với ảnh mốc có **thời điểm chụp**.
-- **B:** OCR giấy tờ xe tiếng Việt có **bước khách xác nhận** lúc mua, và đối chiếu chứng từ, báo giá lúc bồi thường.
-- **C:** cùng một khung đặc trưng (có lịch sử giao dịch ví) cho cả **rủi ro cấp đơn** và **rủi ro gian lận**; xử lý trường hợp **không đủ dữ liệu**; so sánh GLM với GBM; kiểm tra công bằng.
-- **D:** bộ máy quyết định **cấu hình được** cho:
-  - đề xuất gói và mức khấu trừ dựa trên tri thức và rủi ro;
-  - kiểm tra hợp đồng;
-  - tính **số tiền sơ bộ theo 4 thành phần**;
-  - **phân luồng theo thẩm quyền**.
-
-  Mọi quyết định đều giải thích được.
+- **A (G1):** một mô hình phục vụ giám định từ xa lúc mua và đánh giá tổn thất lúc bồi thường; so với ảnh mốc có thời điểm chụp.
+- **B (G1):** OCR giấy tờ xe tiếng Việt, có bước khách xác nhận lúc mua và bước đối chiếu chứng từ lúc bồi thường.
+- **C (G2):** một khung đặc trưng (có lịch sử giao dịch ví) cho cả rủi ro cấp đơn và rủi ro gian lận; xử lý trường hợp không đủ dữ liệu; kiểm tra công bằng.
+- **D (G2, G3):** bộ máy quyết định cấu hình được cho đề xuất gói dựa trên tri thức và rủi ro, kiểm tra hợp đồng, số tiền sơ bộ theo 4 thành phần và phân luồng theo thẩm quyền. Mọi quyết định đều giải thích được và có nhật ký.
 
 ---
 
 # Phần III – Công nghệ cần tìm hiểu từ bài báo
 
-★ = cốt lõi, ○ = mở rộng, **[UW]** = phần cho underwriting, **[MỚI]** = thêm theo sơ đồ 18/11.
+★ = cốt lõi, ○ = mở rộng. Khi đọc mỗi bài, ghi lại: phương pháp, dữ liệu, chỉ số đo, kết quả, hạn chế (các cột của BẢNG III).
 
-Khi đọc mỗi bài, ghi lại: **phương pháp, dữ liệu, chỉ số đo, kết quả, hạn chế** (các cột của bảng so sánh ở mục 2.6).
-
-## Nhánh A: Giám định xe / Đánh giá tổn thất
+## Nhánh A
 
 | Mức | Công nghệ | Cần tìm hiểu gì |
 |---|---|---|
-| ★ | Phát hiện và phân vùng tổn thất | YOLO v8/v11 và YOLO-seg; Faster R-CNN, Mask R-CNN; DETR, RT-DETR; backbone CNN so với ViT/Swin; xử lý vết xước nhỏ, bề mặt phản chiếu |
-| ★ | Phân vùng bộ phận xe | Gán tổn thất vào bộ phận để tính tổn thất hợp lệ |
-| ★ | Ước lượng mức độ tổn thất | Phân loại mức độ, tỷ lệ diện tích tổn thất |
-| ★ | Học với ít dữ liệu | Học chuyển giao, tăng cường dữ liệu, SAM hỗ trợ gán nhãn |
-| ★ **[UW]** | **Giám định từ xa và hướng dẫn chụp** | Phân loại góc chụp, kiểm tra ảnh mờ hoặc thiếu sáng, kiểm tra đủ bộ 4–8 ảnh; nhận diện xe có trong ảnh hay không |
-| ★ **[UW]** | **So sánh ảnh mốc và ảnh claim** | Căn chỉnh ảnh, so khớp đặc trưng, phát hiện thay đổi, mạng Siamese; dùng **thời điểm chụp** làm bằng chứng |
-| ○ | VLM cho giám định | GPT-4o, Gemini, Qwen-VL; hạn chế khi định vị vết hỏng nhỏ, nên kết hợp mô hình phân vùng |
-| ○ | Nén mô hình chạy trên điện thoại | Lượng tử hóa, ONNX, TFLite |
+| ★ | Phát hiện và phân vùng tổn thất | YOLO v8/v11 và YOLO-seg; Mask R-CNN; DETR, RT-DETR; vết xước nhỏ, bề mặt phản chiếu |
+| ★ | Phân vùng bộ phận xe, ước lượng mức độ | Gán tổn thất vào bộ phận; chỉ số mức độ (ví dụ DSI [12]) |
+| ★ | Học với ít dữ liệu | Học chuyển giao, dữ liệu tổng hợp (CrashCar101 [13]), SAM hỗ trợ gán nhãn |
+| ★ | Giám định từ xa, chất lượng ảnh | Phân loại góc chụp [6]; ảnh mờ, thiếu sáng; đủ bộ ảnh; đánh giá ở cấp độ xe [7] |
+| ★ | So sánh ảnh mốc và ảnh claim | Căn chỉnh ảnh, so khớp đặc trưng, phát hiện thay đổi, mạng Siamese. **Đây là điểm khác biệt của đề tài, báo cáo còn thiếu trích dẫn** |
+| ○ | VLM cho giám định | Hạn chế khi định vị vết hỏng nhỏ |
+| ○ | Mô hình nhẹ, chạy trên điện thoại | YOLO11 gọn nhẹ [8]; ONNX, TFLite |
 
-**Dữ liệu:** CarDD, VehiDE. **Chỉ số đo:** mAP@50, mAP@50-95, IoU, độ chính xác phân loại góc chụp và chất lượng ảnh, thời gian suy luận.
+**Đã dùng trong báo cáo:** [6]–[13]. **Dữ liệu:** CarDD, VehiDE. **Chỉ số đo:** mAP@50, mAP@50-95, IoU, độ chính xác góc chụp.
 
-## Nhánh B: Giấy tờ
-
-| Mức | Công nghệ | Cần tìm hiểu gì |
-|---|---|---|
-| ★ | Tiền xử lý ảnh giấy tờ | Phát hiện mép, nắn phối cảnh, chỉnh nghiêng, khử lóa, đánh giá chất lượng ảnh |
-| ★ | OCR hai giai đoạn | DBNet, CRAFT, rồi CRNN-CTC, VietOCR, SVTR, PARSeq; PaddleOCR, Tesseract; tiếng Việt có dấu |
-| ★ | Nhận dạng biển số | Biển 1 dòng và 2 dòng của Việt Nam |
-| ★ | Trích xuất thông tin chính | Mẫu cố định kết hợp biểu thức chính quy; LayoutLMv3, LiLT; Donut; VLM trả kết quả có cấu trúc |
-| ★ | Đối chiếu và xác minh | Chuẩn hóa tiếng Việt, so khớp gần đúng, kiểm tra định dạng biển số và VIN, đối chiếu thông tin khách nhập và eKYC |
-| ★ **[UW]** | **Tự điền biểu mẫu từ giấy tờ** | Ánh xạ trường trích xuất vào form mua bảo hiểm, xử lý trường thiếu |
-| ★ **[MỚI]** | **Khách xác nhận kết quả OCR** (human-in-the-loop) | Hiển thị độ tin cậy từng trường, cho khách sửa, ghi lại trường đã sửa để cải tiến mô hình |
-| ★ **[MỚI]** | **Đọc chứng từ bồi thường** | Biên bản sự cố, báo giá sửa chữa (bảng hạng mục và đơn giá) |
-| ○ | Phân loại loại giấy tờ | Đăng ký, đăng kiểm, bằng lái, biên bản, báo giá |
-| ○ | Phát hiện giấy tờ bị chỉnh sửa | Chữ hoặc số bị sửa trên ảnh |
-
-**Dữ liệu:** biển số Việt Nam (Roboflow), MC-OCR 2021, giấy tờ và biên bản mẫu tự tạo. **Chỉ số đo:** CER, WER, độ chính xác theo từng trường, độ chính xác biển số, tỷ lệ tự điền đúng, **tỷ lệ khách phải sửa**.
-
-## Nhánh C: Chấm điểm rủi ro
+## Nhánh B
 
 | Mức | Công nghệ | Cần tìm hiểu gì |
 |---|---|---|
-| ★ | Học có giám sát trên dữ liệu bảng | Hồi quy logistic (mốc so sánh), Random Forest, XGBoost, LightGBM, CatBoost; MLP, TabNet |
-| ★ | Dữ liệu mất cân bằng | SMOTE/ADASYN, giảm mẫu, trọng số lớp, focal loss, học có tính chi phí, chọn ngưỡng |
-| ★ | Thiết kế đặc trưng | Đặc trưng thời gian (từ ngày hiệu lực đến sự cố), tần suất claim, **lịch sử giao dịch ví**, thời gian và địa điểm sự cố |
-| ★ | Giải thích mô hình | SHAP, LIME, lý do dạng mã |
-| ★ | Phân tích ảnh để phát hiện gian lận | EXIF, pHash/dHash, tìm ảnh gần trùng (FAISS) |
-| ★ **[UW]** | **Mô hình tần suất và mức độ claim** | GLM Poisson (tần suất), Gamma (mức độ), Tweedie; xử lý thời gian hiệu lực (exposure); so sánh GLM với GBM. Sách gợi ý: Ohlsson & Johansson, *Non-Life Insurance Pricing with GLMs*; Wüthrich & Merz, *Statistical Foundations of Actuarial Learning* |
-| ★ **[UW]** | **Phân loại khả năng phát sinh claim** | Bài toán kiểu Porto Seguro; đo bằng Gini, ROC-AUC; độ hiệu chỉnh xác suất |
-| ★ **[UW]** | **Công bằng trong định giá** | Định giá không phân biệt đối xử; không dùng thuộc tính nhạy cảm và các biến đại diện cho chúng |
-| ★ **[MỚI]** | **Chấm điểm khi thiếu dữ liệu** (cold start) | Khi nào coi là "đủ dữ liệu"; trả cờ không đủ dữ liệu thay vì điểm kém tin cậy; dùng đặc trưng xe thay cho lịch sử khách |
-| ○ **[UW]** | Dữ liệu thay thế | Hành vi ví làm tín hiệu rủi ro; sự đồng ý và quyền riêng tư |
-| ○ | Ảnh chỉnh sửa hoặc ảnh do AI tạo | Copy-move, splicing; ảnh tổn thất do AI tạo sinh |
-| ○ | Phát hiện bất thường không cần nhãn | Isolation Forest, autoencoder, LOF |
-| ○ | Phân tích đồ thị | Phát hiện cộng đồng, GCN, GraphSAGE |
-| ○ | Sinh dữ liệu giả lập | CTGAN, SDV |
+| ★ | Tiền xử lý ảnh giấy tờ | Mép giấy, phối cảnh, độ nghiêng, lóa sáng, đánh giá chất lượng |
+| ★ | OCR hai giai đoạn | DBNet / PP-OCR [23], CRAFT [22]; CRNN-CTC, VietOCR, SVTR, PARSeq; tiếng Việt có dấu |
+| ★ | Trích xuất thông tin chính | Mẫu cố định kết hợp biểu thức chính quy; LayoutLMv3 [24]; Donut [25]; VLM |
+| ★ | Khách xác nhận kết quả OCR | Độ tin cậy từng trường; ghi lại trường bị sửa |
+| ★ | Nhận dạng biển số | Biển 1 dòng và 2 dòng; kiểm tra định dạng |
+| ★ | Chứng từ bồi thường | Biên bản; bảng hạng mục và đơn giá trong báo giá; MC-OCR [26] |
+| ★ | Đối chiếu | Chuẩn hóa, so khớp gần đúng, eKYC |
+| ○ | Phân loại giấy tờ; phát hiện chỉnh sửa | Chỉ coi là tín hiệu cần xác minh |
 
-**Phương pháp đánh giá:** chia dữ liệu theo thời gian để tránh rò rỉ; trôi khái niệm (concept drift).
+**Đã dùng trong báo cáo:** [22]–[26]. **Chỉ số đo:** CER, WER, độ chính xác theo trường, tỷ lệ khách phải sửa.
 
-**Dữ liệu:** Kaggle Vehicle Claim Fraud; **[UW]** freMTPL2, Porto Seguro; dữ liệu giả lập.
-
-**Chỉ số đo:**
-- Gian lận: Precision, Recall, F1, PR-AUC, Precision@k.
-- **[UW]** Cấp đơn: Poisson deviance, Gini, ROC-AUC, độ hiệu chỉnh xác suất, **tỷ lệ hồ sơ đủ dữ liệu để chấm**.
-
-## Nhánh D: Quyết định (luật + gợi ý)
+## Nhánh C
 
 | Mức | Công nghệ | Cần tìm hiểu gì |
 |---|---|---|
-| ★ | Hệ chuyên gia, luật sản xuất | Suy diễn tiến và lùi, thuật toán Rete |
-| ★ | Bảng quyết định, chuẩn DMN | Hit policy, ngôn ngữ FEEL |
-| ★ | Công cụ quản lý luật (BRMS) | Drools, Camunda DMN, OpenL Tablets, thư viện rule Python, luật trong file cấu hình |
-| ★ | Nghiệp vụ bồi thường tự động | Auto-adjudication, straight-through processing, triage, human-in-the-loop |
-| ★ | Kết hợp luật và học máy | Điểm học máy làm điều kiện trong luật; xử lý khi C trả cờ không đủ dữ liệu; tối ưu ngưỡng bằng mô phỏng |
-| ★ | Giải thích và kiểm toán | Nhật ký quyết định, truy vết luật, thông báo lý do cho khách |
-| ★ **[UW]** | **Hệ gợi ý dựa trên tri thức và ràng buộc** | Mô hình hóa nhu cầu khách thành ràng buộc, chọn quyền lợi/gói và **mức khấu trừ** thỏa ràng buộc, giải thích lý do. Bài tổng quan gợi ý: Felfernig & Burke (2008) về constraint-based recommender |
-| ★ **[UW]** | **Gợi ý sản phẩm bảo hiểm** | Collaborative filtering, content-based, hybrid, next-best-offer; vì sao bảo hiểm có dữ liệu thưa |
-| ★ **[UW]** | **Quy tắc nhận bảo hiểm và tính phí theo biểu phí** | Điều kiện nhận, chuyển thẩm định, đề xuất không nhận; ghi loại trừ tổn thất có sẵn; tra biểu phí theo gói và mức khấu trừ |
-| ★ **[MỚI]** | **Kiểm tra hiệu lực và phạm vi hợp đồng** (coverage verification) | Hiệu lực theo thời điểm sự cố; ánh xạ hạng mục tổn thất sang quyền lợi và loại trừ |
-| ★ **[MỚI]** | **Tính số tiền bồi thường sơ bộ** | Tổn thất hợp lệ, giới hạn trách nhiệm, mức khấu trừ, phần đã thanh toán; thứ tự áp dụng; khấu hao theo điều khoản |
-| ★ **[MỚI]** | **Phân cấp ủy quyền và luồng phê duyệt** | Ngưỡng "dưới ngưỡng", duyệt theo ủy quyền, trình người có thẩm quyền; four-eyes principle (hai người duyệt) |
-| ★ **[MỚI]** | **Điều phối quy trình có vòng lặp** | BPMN, Camunda, máy trạng thái cho vòng bổ sung hồ sơ / kết quả giám định |
-| ○ **[UW]** | Gợi ý bằng học máy làm đối chứng | Phân loại đa nhãn bằng GBM (như các đội thắng giải Zimnat dùng CatBoost/LightGBM); đánh giá Hit@k |
-| ○ **[UW]** | Gợi ý giải thích được, tư vấn phù hợp | Explainable recommendation; yêu cầu tư vấn sản phẩm phù hợp với khách |
-| ○ | Kiểm chứng bộ luật | Xung đột, trùng lặp, bỏ sót |
-| ○ | Ước lượng chi phí sửa chữa bằng học máy | Mô hình hồi quy làm đối chứng |
-| ○ | LLM chuyển điều khoản thành luật | Chỉ nêu ở phần hướng phát triển |
+| ★ | Mô hình tần suất và mức độ | GLM Poisson, Gamma, Tweedie [14]; exposure; GLM so với GBM [15] |
+| ★ | Khả năng phát sinh claim | Kiểu bài toán Porto Seguro; Gini, ROC-AUC, độ hiệu chỉnh |
+| ★ | Chấm điểm khi thiếu dữ liệu | Định nghĩa "đủ dữ liệu"; trả cờ thay vì điểm kém tin cậy |
+| ★ | Công bằng trong định giá | Không dùng thuộc tính nhạy cảm và biến đại diện cho chúng |
+| ★ | Gian lận trên dữ liệu bảng | Dữ liệu mất cân bằng (SMOTE, trọng số lớp, học có tính chi phí, chọn ngưỡng); SHAP [16] |
+| ★ | Đặc trưng | Từ ngày hiệu lực đến sự cố; tần suất claim; giao dịch ví; thời gian, địa điểm sự cố |
+| ★ | Tín hiệu từ ảnh | EXIF, pHash, FAISS |
+| ○ | Mở rộng | Phát hiện bất thường không cần nhãn; phân tích đồ thị; CTGAN/SDV |
 
-**Dữ liệu:** **[UW]** Zimnat (đánh giá offline mô hình gợi ý); danh mục quyền lợi/gói, mức khấu trừ, biểu phí giả định, bảng giá, ngưỡng ủy quyền và bộ luật tự xây; hồ sơ giả lập.
+**Đã dùng trong báo cáo:** mới có tài liệu nền tảng [14]–[16]; **cần thêm bài ứng dụng** cho 2.4.1 và 2.4.2. **Phương pháp đánh giá:** chia dữ liệu theo thời gian để tránh rò rỉ.
 
-**Chỉ số đo:**
-- **[UW]** Đề xuất gói: tỷ lệ khớp gói và mức khấu trừ chuyên gia chọn, Hit@k, điểm phù hợp, SUS, thời gian hoàn tất mua.
-- **[UW]** Nhận bảo hiểm: Cohen's kappa so với người thẩm định.
-- Bồi thường: mức khớp quyết định, MAE số tiền sơ bộ theo từng thành phần, tỷ lệ hồ sơ "rõ và dưới ngưỡng", số vòng bổ sung, thời gian xử lý.
+## Nhánh D
+
+| Mức | Công nghệ | Cần tìm hiểu gì |
+|---|---|---|
+| ★ | Hệ gợi ý dựa trên ràng buộc | Felfernig & Burke [17]; gợi ý gói và mức khấu trừ kèm giải thích |
+| ★ | Luật sản xuất, Rete; DMN | [18], [19]; hit policy, FEEL; Drools, Camunda DMN, OpenL Tablets, thư viện rule Python |
+| ★ | Quy tắc nhận bảo hiểm, tính phí | Điều kiện nhận; ghi loại trừ tổn thất có sẵn; tra biểu phí |
+| ★ | Kiểm tra hiệu lực và phạm vi hợp đồng | Hiệu lực theo thời điểm sự cố; ánh xạ hạng mục sang quyền lợi và loại trừ |
+| ★ | Số tiền sơ bộ | 4 thành phần, thứ tự áp dụng, khấu hao |
+| ★ | Tự động hóa bồi thường | Auto-adjudication, straight-through processing, triage, human-in-the-loop |
+| ★ | Phân cấp ủy quyền, luồng phê duyệt | Ngưỡng; nguyên tắc hai người duyệt; điều phối vòng B7 bằng máy trạng thái hoặc BPMN |
+| ★ | Kết hợp luật và học máy; nhật ký quyết định | Xử lý cờ không đủ dữ liệu; truy vết, kiểm toán |
+| ○ | Gợi ý bằng học máy làm đối chứng | Collaborative filtering, next-best-offer; Zimnat, Hit@k |
+| ○ | Kiểm chứng bộ luật; LLM chuyển điều khoản thành luật | Hướng phát triển |
+
+**Đã dùng trong báo cáo:** mới có tài liệu nền tảng [17]–[19]; **cần thêm bài ứng dụng** cho 2.5.1 và 2.5.2.
 
 ## Phần chung (trưởng nhóm)
 
 | Chủ đề | Cần tìm hiểu gì |
 |---|---|
-| Insurtech, bảo hiểm nhúng | Bán bảo hiểm qua nền tảng số và ví; cá nhân hóa sản phẩm trên kênh số; **[MỚI]** thông báo sự cố trực tuyến (FNOL) |
-| Kiến trúc | Service hoặc module; REST API; xử lý bất đồng bộ cho tác vụ ảnh; gọi song song A và B; phục vụ mô hình; Docker; **hai luồng dùng chung các service và kho dữ liệu hợp đồng** |
-| Quản trị AI và dữ liệu | **[MỚI]** Quản lý sự đồng ý (consent management); ẩn danh hóa; quyết định bất lợi trình người có thẩm quyền; thông báo lý do; công bằng trong định giá và tư vấn |
-| Phương pháp đánh giá | Design Science, SUS, judgment study, thiết kế nghiên cứu với người dùng (đối chứng có và không có đề xuất) |
+| Insurtech, bảo hiểm nhúng | Bán bảo hiểm qua ví; FNOL trực tuyến; cá nhân hóa |
+| Pháp lý | [1] Luật Kinh doanh bảo hiểm; [2] Luật Bảo vệ dữ liệu cá nhân; [5] Nghị định 356/2025/NĐ-CP (kiểm tra); văn bản về bán bảo hiểm qua phương tiện điện tử |
+| Kiến trúc, vận hành | Kiến trúc hướng dịch vụ; máy trạng thái; MLflow; Prometheus, Grafana; drift và huấn luyện lại |
+| Bảo mật, dữ liệu | OAuth2/JWT, TLS, phân quyền theo vai trò; quản lý sự đồng ý; ẩn danh hóa; toàn vẹn ảnh mốc (mã băm) |
+| Phương pháp đánh giá | DSR [3]; khung ABC [4]; SUS [20]; Cohen's kappa [21] |
 
 ---
 
@@ -802,6 +813,5 @@ Khi đọc mỗi bài, ghi lại: **phương pháp, dữ liệu, chỉ số đo,
 - VehiDE: https://doaj.org/article/6e0eb600059440b390431a42dfe8d138
 - MC-OCR 2021: https://people.cs.umu.se/sonvx/files/MCOCR_Preprint.pdf
 - freMTPL2freq (OpenML): https://api.openml.org/d/41214 và https://api.openml.org/d/43593
-- freMTPL (CASdatasets): https://dutangc.github.io/CASdatasets/reference/freMTPL.html
 - Porto Seguro (OpenML): https://api.openml.org/d/42206
 - Zimnat Insurance Recommendation Challenge: https://zindi.africa/competitions/zimnat-insurance-recommendation-challenge
